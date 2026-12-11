@@ -1595,6 +1595,68 @@ img {
   animation: boboHintReveal 0.35s var(--ease) forwards;
 }
 
+/* ==========================================================================
+   Mobile Responsive Compatibility (< 640px)
+   ========================================================================== */
+html,
+body {
+  overflow-x: clip;
+}
+
+@media (max-width: 639px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  #heroContainer > div:first-child {
+    padding: 24px 18px 36px;
+  }
+
+  #heroPrev,
+  #heroNext {
+    top: 140px;
+    width: 36px;
+    height: 36px;
+  }
+
+  #shakeBoxBtn,
+  #unboxBtn {
+    min-height: 44px;
+  }
+
+  #adminPanel {
+    padding: 16px;
+    max-height: 92vh;
+    border-radius: 16px;
+  }
+
+  .admin-table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #toast {
+    max-width: calc(100vw - 28px);
+    text-align: center;
+    line-height: 1.4;
+    bottom: 18px;
+  }
+
+  #boboBackToTop {
+    bottom: 18px;
+    right: 16px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 419px) {
+  #eventNumberWallGrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
 /* Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -1655,10 +1717,6 @@ img {
           <i data-lucide="heart" class="w-5 h-5"></i>
           <span id="wishlistBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 bobo-red text-white text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
         </button>
-        <button id="openCartBtn" type="button" aria-label="Open shopping cart" class="relative p-2 rounded-full hover:bg-neutral-100 transition-colors">
-          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-          <span id="cartBadge" class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 bobo-red text-white text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
-        </button>
         <button id="mobileMenuBtn" type="button" aria-label="Toggle mobile menu" class="lg:hidden p-2 rounded-full hover:bg-neutral-100">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
@@ -1697,9 +1755,6 @@ img {
               <a id="heroPrimaryCta" href="#bobo-now" class="bobo-red hover:bg-red-700 text-white text-xs font-extrabold uppercase tracking-wider px-6 py-3.5 rounded-full transition-all shadow-sm">
                 PICK NOW · 立即搖盒
               </a>
-              <button id="heroQuickAddBtn" type="button" class="bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-extrabold uppercase tracking-wider px-6 py-3.5 rounded-full transition-all">
-                隨機抽 1 盒 MOP$25
-              </button>
             </div>
           </div>
 
@@ -1728,7 +1783,7 @@ img {
               <span class="text-xs text-amber-300 font-bold tracking-wider uppercase">BLIND BOX ONLY · 隨機抽取</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-black tracking-tight">線上實時盲盒抽取機 · 潤唇膏 &amp; 雪花膏 &amp; 皂中皂</h2>
-            <p class="text-sm text-indigo-200 mt-1">所有款式皆須透過盲盒隨機抽取（不可指定單買）。點選任意未拆盲盒即可「搖盒排雷」或「立即拆盒」並帶回購物袋！</p>
+            <p class="text-sm text-indigo-200 mt-1">所有款式皆須透過盲盒隨機抽取（不可指定單買）。點選任意未拆盲盒即可「搖盒排雷」或「立即拆盒」體驗盲盒驚喜！</p>
           </div>
           <div class="flex items-center gap-3 shrink-0">
             <div class="bg-white/10 border border-white/15 rounded-lg px-3.5 py-2 text-xs">
@@ -1798,7 +1853,6 @@ img {
             <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
               <div class="flex items-center justify-between mb-2.5">
                 <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">我的已抽收藏櫃 (<span id="unboxedCount">0</span>)</h3>
-                <button id="addAllUnboxedBtn" type="button" class="text-[11px] font-bold text-white/80 hover:text-amber-300 underline">全部加入購物袋</button>
               </div>
               <div id="unboxedShelf" class="flex flex-wrap gap-2 text-xs text-indigo-200">
                 <span>尚未抽出任何款式，快選擇潤唇膏、雪花膏或皂中皂盲盒試試手氣！</span>
@@ -1924,7 +1978,7 @@ img {
                 <span id="eventBonusBadge" class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-white/10 text-indigo-200">尚未解鎖加碼</span>
               </div>
               <p class="text-xs text-indigo-100/85 leading-relaxed mb-3.5">
-                <strong>兩種方式自動核實：</strong>① 登入後直接在本站購物袋結帳，系統自動解鎖 +1 次抽號；② 現場義賣攤位購買盲盒後，向組員索取「一次性消費核銷碼」輸入下方即可立刻多抽 1 個號碼！
+                <strong>核實方式：</strong>於現場義賣攤位購買盲盒後，向組員索取「一次性消費核銷碼」輸入下方即可立刻多抽 1 個號碼！
               </p>
 
               <form id="eventRedeemForm" class="flex flex-col sm:flex-row gap-2.5">
@@ -2255,28 +2309,6 @@ img {
       </div>
     </div>
   </footer>
-
-  <!-- Slide-Over Shopping Cart Drawer -->
-  <div id="cartDrawer" class="hidden fixed inset-0 z-50">
-    <div id="cartOverlay" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
-    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
-      <div class="px-6 py-4 border-b border-neutral-200 flex items-center justify-between">
-        <h3 class="font-black text-base uppercase tracking-wider">SHOPPING BAG (<span id="cartDrawerCount">0</span>)</h3>
-        <button id="closeCartBtn" type="button" aria-label="Close cart" class="p-1.5 rounded-full hover:bg-neutral-100">✕</button>
-      </div>
-      <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
-      <div class="p-6 border-t border-neutral-200 bg-neutral-50">
-        <div class="flex items-center justify-between text-sm mb-1">
-          <span class="text-neutral-600">小計 (Subtotal)</span>
-          <strong id="cartSubtotal" class="text-lg font-black text-neutral-950">MOP$0.00</strong>
-        </div>
-        <p class="text-[11px] text-neutral-500 mb-4">所有商品均採盲盒隨機出貨 · 澳門校園攤位現場領取</p>
-        <button id="checkoutBtn" type="button" class="w-full bobo-red hover:bg-red-700 text-white font-extrabold text-xs uppercase tracking-wider py-3.5 rounded-full transition-colors">
-          PROCEED TO CHECKOUT · 模擬下單
-        </button>
-      </div>
-    </div>
-  </div>
 
   <!-- Slide-Over Wish List Drawer -->
   <div id="wishlistDrawer" class="hidden fixed inset-0 z-50">
@@ -2928,10 +2960,12 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
       cta.textContent = s.ctaText;
       cta.href = s.ctaHref;
       document.getElementById("heroImg").src = s.img;
-      const prod = PRODUCTS.find(p => p.id === s.quickProductId) || PRODUCTS[0];
       const qBtn = document.getElementById("heroQuickAddBtn");
-      qBtn.textContent = `隨機抽 1 盒 MOP$${prod.price}`;
-      qBtn.dataset.pid = prod.id;
+      if (qBtn) {
+        const prod = PRODUCTS.find(p => p.id === s.quickProductId) || PRODUCTS[0];
+        qBtn.textContent = `隨機抽 1 盒 MOP$${prod.price}`;
+        qBtn.dataset.pid = prod.id;
+      }
 
       const dots = document.getElementById("heroDots");
       dots.innerHTML = HERO_SLIDES.map((_, i) => `
@@ -3260,8 +3294,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
               <div class="mt-auto pt-3 border-t border-neutral-100 flex flex-wrap items-center justify-between gap-2">
                 <span class="text-xl font-black text-neutral-950">MOP$${p.price.toFixed(2)} <span class="text-xs font-semibold text-neutral-400">/ 抽</span></span>
                 <div class="flex items-center gap-2">
-                  <button type="button" data-draw="${p.trayMode}" class="draw-now-btn border border-neutral-900 text-neutral-900 hover:bg-neutral-100 text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-2 rounded-full transition-colors">線上搖盒</button>
-                  <button type="button" data-add="${p.id}" class="add-cart-btn bobo-red hover:bg-red-700 text-white text-[11px] font-extrabold uppercase tracking-wider px-4 py-2 rounded-full transition-colors">隨機抽 1 盒</button>
+                  <button type="button" data-draw="${p.trayMode}" class="draw-now-btn bobo-red hover:bg-red-700 text-white text-[11px] font-extrabold uppercase tracking-wider px-4 py-2 rounded-full transition-colors">線上搖盒</button>
                 </div>
               </div>
             </div>
@@ -3388,13 +3421,17 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
     }
 
     function renderCart() {
+      const badge = document.getElementById("cartBadge");
+      const drawerCount = document.getElementById("cartDrawerCount");
+      const subEl = document.getElementById("cartSubtotal");
+      const list = document.getElementById("cartItems");
+      if (!badge && !drawerCount && !list) return;
       const totalQty = state.cart.reduce((s, c) => s + c.qty, 0);
       const subtotal = state.cart.reduce((s, c) => s + c.price * c.qty, 0);
-      document.getElementById("cartBadge").textContent = totalQty;
-      document.getElementById("cartDrawerCount").textContent = totalQty;
-      document.getElementById("cartSubtotal").textContent = `MOP$${subtotal.toFixed(2)}`;
-
-      const list = document.getElementById("cartItems");
+      if (badge) badge.textContent = totalQty;
+      if (drawerCount) drawerCount.textContent = totalQty;
+      if (subEl) subEl.textContent = `MOP$${subtotal.toFixed(2)}`;
+      if (!list) return;
       if (!state.cart.length) {
         list.innerHTML = `<div class="text-center py-12 text-neutral-400 text-sm">購物袋目前是空的，去 BOBO NOW 抽一盒盲盒吧！</div>`;
         return;
@@ -3454,7 +3491,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
               <div class="text-xs font-bold text-neutral-950 truncate">${p.name}</div>
               <div class="text-xs font-black text-neutral-900 mt-0.5">MOP$${p.price.toFixed(2)}</div>
               <div class="flex gap-2 mt-2">
-                <button type="button" data-move="${p.id}" class="wish-move bg-neutral-950 text-white text-[10px] font-bold uppercase px-3 py-1 rounded-full">隨機抽 1 盒</button>
+                <button type="button" data-draw="${p.trayMode}" class="wish-move bg-neutral-950 text-white text-[10px] font-bold uppercase px-3 py-1 rounded-full">線上搖盒</button>
                 <button type="button" data-rm="${p.id}" class="wish-rm text-[10px] font-bold text-neutral-500 hover:text-red-600">移除</button>
               </div>
             </div>
@@ -3462,7 +3499,11 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
         `;
       }).join("");
 
-      list.querySelectorAll(".wish-move").forEach(b => b.addEventListener("click", () => addToCart(b.dataset.move)));
+      list.querySelectorAll(".wish-move").forEach(b => b.addEventListener("click", () => {
+        const wDrawer = document.getElementById("wishlistDrawer");
+        if (wDrawer) wDrawer.classList.add("hidden");
+        switchTrayMode(b.dataset.draw, true);
+      }));
       list.querySelectorAll(".wish-rm").forEach(b => b.addEventListener("click", () => toggleWishlist(b.dataset.rm)));
     }
 
@@ -3488,12 +3529,9 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
             <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 text-[11px] text-amber-900 mb-5">
               手工無防腐劑溫和配方，建議 3 個月內使用完畢；全系列採盲盒隨機出貨，不可指定款式。
             </div>
-            <div class="mt-auto grid grid-cols-2 gap-2">
-              <button type="button" id="detailDrawBtn" class="border border-neutral-900 text-neutral-900 hover:bg-neutral-100 text-xs font-extrabold uppercase tracking-wider py-3 rounded-full transition-colors">
-                線上搖盒
-              </button>
-              <button type="button" id="detailAddBtn" class="bobo-red hover:bg-red-700 text-white text-xs font-extrabold uppercase tracking-wider py-3 rounded-full transition-colors">
-                隨機抽 1 盒
+            <div class="mt-auto">
+              <button type="button" id="detailDrawBtn" class="w-full bobo-red hover:bg-red-700 text-white text-xs font-extrabold uppercase tracking-wider py-3 rounded-full transition-colors">
+                前往線上搖盒
               </button>
             </div>
           </div>
@@ -3504,10 +3542,6 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
       document.getElementById("detailDrawBtn").addEventListener("click", () => {
         modal.classList.add("hidden");
         switchTrayMode(p.trayMode, true);
-      });
-      document.getElementById("detailAddBtn").addEventListener("click", () => {
-        addToCart(p.id);
-        modal.classList.add("hidden");
       });
     }
 
@@ -3809,21 +3843,23 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
 
       const finishLocalDraw = (chosenNum, toastMsg) => {
         numEl.textContent = String(chosenNum).padStart(2, "0");
-        if (displayBox) {
-          displayBox.classList.remove("is-landed");
-          void displayBox.offsetWidth;
-          displayBox.classList.add("is-landed");
-        }
-        if (!user.numbers.includes(chosenNum)) {
-          user.numbers.push(chosenNum);
-        }
-        eventState.claimed[String(chosenNum)] = eventState.currentUser;
-        saveEventState();
-        renderFreeEvent();
-        if (window.confetti) {
-          window.confetti({ particleCount: 90, spread: 75, origin: { y: 0.65 } });
-        }
-        showToast(toastMsg);
+        eventRollingTimer = setTimeout(() => {
+          if (displayBox) {
+            displayBox.classList.remove("is-landed");
+            void displayBox.offsetWidth;
+            displayBox.classList.add("is-landed");
+          }
+          if (!user.numbers.includes(chosenNum)) {
+            user.numbers.push(chosenNum);
+          }
+          eventState.claimed[String(chosenNum)] = eventState.currentUser;
+          saveEventState();
+          renderFreeEvent();
+          if (window.confetti) {
+            window.confetti({ particleCount: 90, spread: 75, origin: { y: 0.65 } });
+          }
+          showToast(toastMsg);
+        }, 500);
       };
 
       let lastShown = -1;
@@ -4139,9 +4175,12 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
         state.heroIndex = (state.heroIndex + 1) % HERO_SLIDES.length;
         renderHero();
       });
-      document.getElementById("heroQuickAddBtn").addEventListener("click", (e) => {
-        addToCart(e.currentTarget.dataset.pid || "p-single");
-      });
+      const heroQuickAddBtn = document.getElementById("heroQuickAddBtn");
+      if (heroQuickAddBtn) {
+        heroQuickAddBtn.addEventListener("click", (e) => {
+          addToCart(e.currentTarget.dataset.pid || "p-single");
+        });
+      }
 
       document.getElementById("trayModeLipBtn").addEventListener("click", () => switchTrayMode("lip"));
       document.getElementById("trayModeCreamBtn").addEventListener("click", () => switchTrayMode("cream"));
@@ -4156,18 +4195,21 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
         initTray();
         showToast("已換上一端全新的 12 盒未拆盲盒！");
       });
-      document.getElementById("addAllUnboxedBtn").addEventListener("click", () => {
-        if (!state.unboxed.length) {
-          showToast("你還沒抽任何盲盒喔！");
-          return;
-        }
-        const lipCount = state.unboxed.filter(x => x.series === "lip").length;
-        const creamCount = state.unboxed.filter(x => x.series === "cream").length;
-        const soapCount = state.unboxed.filter(x => x.series === "soap").length;
-        if (lipCount) addToCart("p-single", lipCount);
-        if (creamCount) addToCart("p-cream-single", creamCount);
-        if (soapCount) addToCart("p-soap-single", soapCount);
-      });
+      const addAllUnboxedBtn = document.getElementById("addAllUnboxedBtn");
+      if (addAllUnboxedBtn) {
+        addAllUnboxedBtn.addEventListener("click", () => {
+          if (!state.unboxed.length) {
+            showToast("你還沒抽任何盲盒喔！");
+            return;
+          }
+          const lipCount = state.unboxed.filter(x => x.series === "lip").length;
+          const creamCount = state.unboxed.filter(x => x.series === "cream").length;
+          const soapCount = state.unboxed.filter(x => x.series === "soap").length;
+          if (lipCount) addToCart("p-single", lipCount);
+          if (creamCount) addToCart("p-cream-single", creamCount);
+          if (soapCount) addToCart("p-soap-single", soapCount);
+        });
+      }
 
       document.querySelectorAll(".cat-tab").forEach(tab => {
         tab.addEventListener("click", () => {
@@ -4525,10 +4567,14 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
       document.getElementById("adminResetCodesBtn").addEventListener("click", () => promptAdminReset("codes"));
       document.getElementById("adminResetAllBtn").addEventListener("click", () => promptAdminReset("all"));
 
-      document.getElementById("openCartBtn").addEventListener("click", () => cartDrawer.classList.remove("hidden"));
-      document.getElementById("closeCartBtn").addEventListener("click", () => cartDrawer.classList.add("hidden"));
-      document.getElementById("cartOverlay").addEventListener("click", () => cartDrawer.classList.add("hidden"));
-      document.getElementById("checkoutBtn").addEventListener("click", openCheckoutModal);
+      const openCartBtn = document.getElementById("openCartBtn");
+      const closeCartBtn = document.getElementById("closeCartBtn");
+      const cartOverlay = document.getElementById("cartOverlay");
+      const checkoutBtn = document.getElementById("checkoutBtn");
+      if (openCartBtn && cartDrawer) openCartBtn.addEventListener("click", () => cartDrawer.classList.remove("hidden"));
+      if (closeCartBtn && cartDrawer) closeCartBtn.addEventListener("click", () => cartDrawer.classList.add("hidden"));
+      if (cartOverlay && cartDrawer) cartOverlay.addEventListener("click", () => cartDrawer.classList.add("hidden"));
+      if (checkoutBtn) checkoutBtn.addEventListener("click", openCheckoutModal);
 
       document.getElementById("openWishlistBtn").addEventListener("click", () => wishlistDrawer.classList.remove("hidden"));
       document.getElementById("closeWishlistBtn").addEventListener("click", () => wishlistDrawer.classList.add("hidden"));
@@ -4547,7 +4593,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
         if (e.key === "Escape") {
           searchModal.classList.add("hidden");
           detailModal.classList.add("hidden");
-          cartDrawer.classList.add("hidden");
+          if (cartDrawer) cartDrawer.classList.add("hidden");
           wishlistDrawer.classList.add("hidden");
           if (adminModal) adminModal.classList.add("hidden");
         }
