@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E2958"/>
+      <stop offset="100%" stop-color="#0D132B"/>
+    </linearGradient>
+    <linearGradient id="boxRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF1E32"/>
+      <stop offset="100%" stop-color="#C80010"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="50%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <rect x="3" y="3" width="122" height="122" rx="25" fill="none" stroke="url(#gold)" stroke-opacity="0.35" stroke-width="2"/>
+
+  <path d="M46 36 C42 24, 34 22, 30 16 M39 26 C35 28, 32 27, 29 24 M42 23 C43 18, 46 16, 48 15" fill="none" stroke="url(#gold)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M82 36 C86 24, 94 22, 98 16 M89 26 C93 28, 96 27, 99 24 M86 23 C85 18, 82 16, 80 15" fill="none" stroke="url(#gold)" stroke-width="4.5" stroke-linecap="round"/>
+
+  <rect x="22" y="36" width="84" height="20" rx="6" fill="url(#boxRed)"/>
+  <rect x="26" y="54" width="76" height="54" rx="8" fill="url(#boxRed)"/>
+  <rect x="26" y="54" width="76" height="5" fill="#7F000A" fill-opacity="0.35"/>
+
+  <rect x="57" y="36" width="14" height="72" fill="url(#gold)"/>
+  <rect x="22" y="42" width="84" height="8" fill="url(#gold)" fill-opacity="0.9"/>
+
+  <path d="M64 36 C54 22, 40 24, 43 34 C45 39, 56 38, 64 36 Z" fill="url(#gold)"/>
+  <path d="M64 36 C74 22, 88 24, 85 34 C83 39, 72 38, 64 36 Z" fill="url(#gold)"/>
+  <circle cx="64" cy="36" r="5" fill="#FEF9C3"/>
+
+  <circle cx="64" cy="81" r="17" fill="#141B3A" stroke="#FEF08A" stroke-width="3"/>
+  <text x="64" y="89" text-anchor="middle" fill="#FBBF24" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="900">?</text>
+
+  <path d="M106 24 L108 29 L113 31 L108 33 L106 38 L104 33 L99 31 L104 29 Z" fill="#FEF08A"/>
+  <circle cx="20" cy="28" r="2.5" fill="#FEF08A" fill-opacity="0.85"/>
+  <circle cx="108" cy="102" r="2" fill="#FFFFFF" fill-opacity="0.7"/>
+</svg>
