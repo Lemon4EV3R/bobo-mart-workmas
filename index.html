@@ -1646,6 +1646,14 @@ body {
     min-height: 44px;
   }
 
+  #trayModeLipBtn,
+  #trayModeCreamBtn,
+  #trayModeSoapBtn {
+    width: 100%;
+    text-align: center;
+    white-space: normal;
+  }
+
   #adminPanel {
     padding: 16px;
     max-height: 92vh;
@@ -1819,13 +1827,13 @@ body {
         <!-- Series Switcher for BOBO NOW -->
         <div class="flex flex-wrap gap-2.5 mb-6">
           <button id="trayModeLipBtn" type="button" class="px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bobo-red text-white shadow transition-all">
-            潤唇膏盲盒端盒（5+1 隱藏 · MOP$25/抽）
+            潤唇膏盲盒端盒（5+1 隱藏 · MOP$<span data-price-pid="p-single">25</span>/抽）
           </button>
           <button id="trayModeCreamBtn" type="button" class="px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-white/10 text-indigo-100 hover:bg-white/20 transition-all">
-            雪花膏盲盒端盒（6 款透明罐 · MOP$28/抽）
+            雪花膏盲盒端盒（6 款透明罐 · MOP$<span data-price-pid="p-cream-single">28</span>/抽）
           </button>
           <button id="trayModeSoapBtn" type="button" class="px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-white/10 text-indigo-100 hover:bg-white/20 transition-all">
-            凍結的嘟嘟鹿皂中皂端盒（6 款造型 · MOP$32/抽）
+            凍結的嘟嘟鹿皂中皂端盒（6 款造型 · MOP$<span data-price-pid="p-soap-single">32</span>/抽）
           </button>
         </div>
 
@@ -2142,7 +2150,7 @@ body {
                 <div class="text-xs font-black text-neutral-950">冬日雪景精品展示櫃陳列</div>
                 <div class="text-[11px] text-neutral-500">透明圓罐裝填雪白綿密霜體，6 款隨機密封出貨</div>
               </div>
-              <span class="text-xs font-black text-bobo-red shrink-0">MOP$28 / 抽</span>
+              <span class="text-xs font-black text-bobo-red shrink-0">MOP$<span data-price-pid="p-cream-single">28</span> / 抽</span>
             </div>
           </div>
           <div class="lg:col-span-5 bg-neutral-100 rounded-2xl overflow-hidden border border-neutral-200 flex flex-col">
@@ -2183,7 +2191,7 @@ body {
                 <div class="text-xs font-black text-neutral-950">極地冰川雪景展架預覽 · 6 款凍結的嘟嘟鹿</div>
                 <div class="text-[11px] text-neutral-500">全 6 款聖誕變裝嘟嘟鹿封存於晶透圓角甘油皂方塊中，燈光折射如冰雕般清透</div>
               </div>
-              <span class="text-xs font-black text-bobo-red shrink-0">MOP$32 / 抽</span>
+              <span class="text-xs font-black text-bobo-red shrink-0">MOP$<span data-price-pid="p-soap-single">32</span> / 抽</span>
             </div>
           </div>
           <div class="lg:col-span-5 bg-white rounded-2xl overflow-hidden border border-neutral-200 flex flex-col shadow-xs">
@@ -2265,7 +2273,7 @@ body {
               </li>
               <li>
                 <strong class="text-neutral-950 block mb-0.5">澳門校園攤位領取說明</strong>
-                全館支持 MOP$ 現場領取，線上抽盒預約後可憑單號至校園化學專題攤位拆箱帶走！
+                全館支持 MOP$ 現場購買，歡迎至校園化學專題攤位現場抽取實體盲盒！
               </li>
             </ul>
           </div>
@@ -2984,6 +2992,15 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
       el._timer = setTimeout(() => el.classList.add("hidden"), 2600);
     }
 
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     function refreshIcons() {
       if (window.lucide && typeof window.lucide.createIcons === "function") {
         window.lucide.createIcons();
@@ -3628,7 +3645,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
       const box = document.getElementById("searchResults");
       const matches = PRODUCTS.filter(p => !q || p.name.toLowerCase().includes(q) || p.specs.toLowerCase().includes(q) || p.sub.toLowerCase().includes(q));
       if (!matches.length) {
-        box.innerHTML = `<div class="py-8 text-center text-xs text-neutral-400">找不到與「${query}」相符的盲盒</div>`;
+        box.innerHTML = `<div class="py-8 text-center text-xs text-neutral-400">找不到與「${escapeHtml(query)}」相符的盲盒</div>`;
         return;
       }
       box.innerHTML = matches.map(p => `
@@ -3828,7 +3845,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
           if (isWinner) cls = "bobo-red text-white ring-2 ring-amber-300";
           else if (isMine) cls = "bg-amber-400 text-neutral-950";
           else if (owner) cls = "bg-neutral-800/80 text-neutral-500 line-through";
-          cells += `<div title="${owner ? '已被 ' + owner + ' 抽走' : '尚未抽出'}" class="py-1.5 rounded text-center tabular-nums ${cls}">${i}</div>`;
+          cells += `<div title="${owner ? '已被 ' + escapeHtml(owner) + ' 抽走' : '尚未抽出'}" class="py-1.5 rounded text-center tabular-nums ${cls}">${i}</div>`;
         }
         wall.innerHTML = cells;
       }
@@ -4024,6 +4041,15 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
         if (soapInput && soapP) soapInput.value = soapP.price;
       }
 
+      function syncPriceBadges() {
+        document.querySelectorAll("[data-price-pid]").forEach((el) => {
+          const prod = PRODUCTS.find((p) => p.id === el.getAttribute("data-price-pid"));
+          if (prod) {
+            el.textContent = Number.isInteger(prod.price) ? String(prod.price) : prod.price.toFixed(2);
+          }
+        });
+      }
+
       function applyPrices(priceMap, persist = true) {
         if (!priceMap || typeof priceMap !== "object") return;
         let changed = false;
@@ -4042,6 +4068,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
           } catch (e) {}
         }
         syncAdminPriceInputs();
+        syncPriceBadges();
         if (changed) {
           renderProducts();
           renderWishlist();
@@ -4055,6 +4082,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
         if (cachedPrices) applyPrices(JSON.parse(cachedPrices), false);
       } catch (e) {}
       syncAdminPriceInputs();
+      syncPriceBadges();
 
       loadEventState();
       renderHero();
@@ -4159,7 +4187,16 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
       });
 
       document.getElementById("eventDrawBtn").addEventListener("click", handleEventDraw);
-      document.getElementById("eventFridayDrawBtn").addEventListener("click", handleFridayDraw);
+      const hiddenFridayBtn = document.getElementById("eventFridayDrawBtn");
+      if (hiddenFridayBtn) {
+        hiddenFridayBtn.addEventListener("click", () => {
+          if (!adminAuth) {
+            showToast("僅限管理員於後台執行開獎！");
+            return;
+          }
+          handleFridayDraw();
+        });
+      }
 
       document.getElementById("eventRedeemForm").addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -4337,19 +4374,11 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
       const adminModal = document.getElementById("adminModal");
 
       // =========================================================================
-      // ADMIN CONSOLE (67ADMIN67 / BOBOMART67)
+      // ADMIN CONSOLE (Server-side GAS Auth)
       // =========================================================================
       let adminAuth = null;
       let adminActiveTab = "draws";
       let adminData = { codes: [], userDraws: [], results: [], stats: {} };
-
-      function escapeHtml(str) {
-        return String(str == null ? "" : str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
 
       function renderAdminWinnersBox() {
         const box = document.getElementById("adminWinnersBox");
@@ -4545,18 +4574,65 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
         const u = document.getElementById("adminUserInput").value.trim();
         const p = document.getElementById("adminPassInput").value;
         const errEl = document.getElementById("adminLoginErr");
-        if (u !== "67ADMIN67" || p !== "BOBOMART67") {
-          errEl.textContent = "管理員帳號或密碼錯誤，請重新輸入！";
+        const submitBtn = e.currentTarget.querySelector('button[type="submit"]');
+        const origTxt = submitBtn ? submitBtn.textContent : "";
+
+        if (!u || !p) {
+          errEl.textContent = "請輸入管理員帳號與密碼！";
           errEl.classList.remove("hidden");
           return;
         }
-        errEl.classList.add("hidden");
-        adminAuth = { user: u, pass: p };
-        document.getElementById("adminLoginView").classList.add("hidden");
-        document.getElementById("adminDashboardView").classList.remove("hidden");
-        document.getElementById("adminPassInput").value = "";
-        showToast("已登入管理員後台");
-        await loadAdminData();
+        if (!(window.BoboGasAPI && window.BoboGasAPI.isConfigured())) {
+          errEl.textContent = "尚未設定 GAS API_URL，無法進行後台安全驗證！";
+          errEl.classList.remove("hidden");
+          return;
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "安全驗證中...";
+        }
+
+        try {
+          const res = await window.BoboGasAPI.adminFetchData(u, p);
+          if (!res || !res.ok) {
+            if (res && res.reason === "UNKNOWN_ACTION") {
+              errEl.textContent = "GAS 尚未更新版本，請於 Apps Script 執行「管理部署作業 → 建立新版本 → 部署」！";
+            } else {
+              errEl.textContent = (res && res.message) || "管理員帳號或密碼錯誤，請重新輸入！";
+            }
+            errEl.classList.remove("hidden");
+            return;
+          }
+
+          errEl.classList.add("hidden");
+          adminAuth = { user: u, pass: p };
+          adminData = {
+            codes: res.codes || [],
+            userDraws: res.userDraws || [],
+            results: res.results || [],
+            stats: res.stats || {}
+          };
+          if (res.prices) applyPrices(res.prices, true);
+          const noticeEl = document.getElementById("adminSourceNotice");
+          if (noticeEl) noticeEl.classList.add("hidden");
+
+          document.getElementById("adminLoginView").classList.add("hidden");
+          document.getElementById("adminDashboardView").classList.remove("hidden");
+          document.getElementById("adminPassInput").value = "";
+          renderAdminStats();
+          renderAdminTable();
+          renderAdminWinnersBox();
+          showToast("已登入管理員後台");
+        } catch (err) {
+          errEl.textContent = "連線驗證服務失敗，請檢查網路後重試！";
+          errEl.classList.remove("hidden");
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = origTxt;
+          }
+        }
       });
 
       document.getElementById("adminLogoutBtn").addEventListener("click", () => {
