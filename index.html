@@ -1277,6 +1277,26 @@ footer {
   line-height: 1.6;
 }
 
+.admin-price-box {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.admin-price-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .admin-price-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .admin-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -1982,22 +2002,11 @@ body {
               </p>
 
               <form id="eventRedeemForm" class="flex flex-col sm:flex-row gap-2.5">
-                <input id="eventCodeInput" type="text" maxlength="16" placeholder="輸入消費核銷碼（測試碼：BOBO2026 / WORKMAS）" class="flex-1 bg-neutral-900/90 border border-white/20 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white uppercase placeholder:normal-case placeholder:text-neutral-400 focus:outline-none focus:border-emerald-400" />
+                <input id="eventCodeInput" type="text" maxlength="16" placeholder="輸入現場一次性消費核銷碼（例：XXX-XXX-0000）" class="flex-1 bg-neutral-900/90 border border-white/20 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white uppercase placeholder:normal-case placeholder:text-neutral-400 focus:outline-none focus:border-emerald-400" />
                 <button type="submit" class="bg-emerald-500 hover:bg-emerald-400 text-neutral-950 text-xs font-black uppercase tracking-wider px-5 py-2.5 rounded-xl transition-colors shrink-0">
                   驗證核銷 +1 次
                 </button>
               </form>
-
-              <div class="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-indigo-200/80">
-                <span>攤位組員專用：現場有同學買單時，可一鍵發放一次性核銷碼</span>
-                <button id="eventGenBoothCodeBtn" type="button" class="bg-white/10 hover:bg-white/20 text-amber-300 font-bold px-3 py-1 rounded-lg transition-colors">
-                  生成現場核銷碼
-                </button>
-              </div>
-              <div id="eventGeneratedCodeBox" class="hidden mt-2.5 bg-neutral-900/90 border border-amber-400/40 rounded-lg px-3.5 py-2 text-xs text-amber-200 flex items-center justify-between gap-2">
-                <span>新生成的現場核銷碼：<strong id="eventGeneratedCodeVal" class="text-white tracking-widest text-sm"></strong>（限用一次）</span>
-                <button id="eventFillCodeBtn" type="button" class="text-[11px] font-bold text-emerald-400 hover:underline shrink-0">一鍵填入測試</button>
-              </div>
             </div>
           </div>
 
@@ -2427,6 +2436,28 @@ body {
           尚末執行開獎，點擊「立即開獎」將隨機抽出潤唇膏、雪花膏、皂中皂 3 位得獎號碼並比對得主。
         </div>
 
+        <!-- Admin Pricing Manager -->
+        <div class="admin-price-box">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="text-xs font-black text-amber-300 uppercase tracking-wider">商品定價管理 (MOP$ · 同步 Google 試算表)</div>
+            <button id="adminSavePricesBtn" type="button" class="admin-btn-primary">儲存定價至試算表</button>
+          </div>
+          <div class="admin-price-grid">
+            <div>
+              <label for="adminPriceLip" class="admin-label">手工潤唇膏盲盒 (MOP$)</label>
+              <input id="adminPriceLip" type="number" min="1" step="0.5" value="25" class="admin-input" />
+            </div>
+            <div>
+              <label for="adminPriceCream" class="admin-label">手工雪花膏盲盒 (MOP$)</label>
+              <input id="adminPriceCream" type="number" min="1" step="0.5" value="28" class="admin-input" />
+            </div>
+            <div>
+              <label for="adminPriceSoap" class="admin-label">凍結的嘟嘟鹿皂中皂 (MOP$)</label>
+              <input id="adminPriceSoap" type="number" min="1" step="0.5" value="32" class="admin-input" />
+            </div>
+          </div>
+        </div>
+
         <!-- Data Tabs -->
         <div class="admin-tabs">
           <button id="adminTabDraws" type="button" class="admin-tab-btn is-active" data-tab="draws">抽獎紀錄 (UserDraws)</button>
@@ -2541,6 +2572,14 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
         action: "admin_reset_all",
         adminUser: String(adminUser || ""),
         adminPass: String(adminPass || "")
+      });
+    },
+    adminUpdatePrices: function (adminUser, adminPass, prices) {
+      return postGas({
+        action: "admin_update_prices",
+        adminUser: String(adminUser || ""),
+        adminPass: String(adminPass || ""),
+        prices: prices || {}
       });
     }
   };
@@ -3003,18 +3042,22 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
       document.getElementById("trayModeCreamBtn").className = mode === "cream" ? activeCls : idleCls;
       document.getElementById("trayModeSoapBtn").className = mode === "soap" ? activeCls : idleCls;
 
+      const lipP = (PRODUCTS.find(p => p.id === "p-single") || { price: 25 }).price;
+      const creamP = (PRODUCTS.find(p => p.id === "p-cream-single") || { price: 28 }).price;
+      const soapP = (PRODUCTS.find(p => p.id === "p-soap-single") || { price: 32 }).price;
+
       if (mode === "lip") {
         document.getElementById("trayHeaderTitle").textContent = "MERRY WORKMAS 潤唇膏 · 12-BOX TRAY";
-        document.getElementById("trayHeaderPrice").textContent = "MOP$25.00 / PICK";
-        document.getElementById("stagePriceLabel").textContent = "MOP$25.00";
+        document.getElementById("trayHeaderPrice").textContent = `MOP$${lipP.toFixed(2)} / PICK`;
+        document.getElementById("stagePriceLabel").textContent = `MOP$${lipP.toFixed(2)}`;
       } else if (mode === "cream") {
         document.getElementById("trayHeaderTitle").textContent = "MERRY WORKMAS 雪花膏 · 12-BOX TRAY";
-        document.getElementById("trayHeaderPrice").textContent = "MOP$28.00 / PICK";
-        document.getElementById("stagePriceLabel").textContent = "MOP$28.00";
+        document.getElementById("trayHeaderPrice").textContent = `MOP$${creamP.toFixed(2)} / PICK`;
+        document.getElementById("stagePriceLabel").textContent = `MOP$${creamP.toFixed(2)}`;
       } else {
         document.getElementById("trayHeaderTitle").textContent = "凍結的嘟嘟鹿 皂中皂 · 12-BOX TRAY";
-        document.getElementById("trayHeaderPrice").textContent = "MOP$32.00 / PICK";
-        document.getElementById("stagePriceLabel").textContent = "MOP$32.00";
+        document.getElementById("trayHeaderPrice").textContent = `MOP$${soapP.toFixed(2)} / PICK`;
+        document.getElementById("stagePriceLabel").textContent = `MOP$${soapP.toFixed(2)}`;
       }
       initTray();
       if (shouldScroll) {
@@ -3957,6 +4000,62 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+      const PRICES_STORAGE_KEY = "bobo_mart_prices_v1";
+
+      function updateTrayPriceLabels() {
+        const pid = state.trayMode === "lip" ? "p-single" : (state.trayMode === "cream" ? "p-cream-single" : "p-soap-single");
+        const prod = PRODUCTS.find(p => p.id === pid);
+        if (!prod) return;
+        const hEl = document.getElementById("trayHeaderPrice");
+        const sEl = document.getElementById("stagePriceLabel");
+        if (hEl) hEl.textContent = `MOP$${prod.price.toFixed(2)} / PICK`;
+        if (sEl) sEl.textContent = `MOP$${prod.price.toFixed(2)}`;
+      }
+
+      function syncAdminPriceInputs() {
+        const lipInput = document.getElementById("adminPriceLip");
+        const creamInput = document.getElementById("adminPriceCream");
+        const soapInput = document.getElementById("adminPriceSoap");
+        const lipP = PRODUCTS.find(p => p.id === "p-single");
+        const creamP = PRODUCTS.find(p => p.id === "p-cream-single");
+        const soapP = PRODUCTS.find(p => p.id === "p-soap-single");
+        if (lipInput && lipP) lipInput.value = lipP.price;
+        if (creamInput && creamP) creamInput.value = creamP.price;
+        if (soapInput && soapP) soapInput.value = soapP.price;
+      }
+
+      function applyPrices(priceMap, persist = true) {
+        if (!priceMap || typeof priceMap !== "object") return;
+        let changed = false;
+        PRODUCTS.forEach((p) => {
+          const val = Number(priceMap[p.id]);
+          if (!isNaN(val) && val > 0 && p.price !== val) {
+            p.price = val;
+            changed = true;
+          }
+        });
+        if (persist) {
+          try {
+            const snapshot = {};
+            PRODUCTS.forEach((p) => { snapshot[p.id] = p.price; });
+            localStorage.setItem(PRICES_STORAGE_KEY, JSON.stringify(snapshot));
+          } catch (e) {}
+        }
+        syncAdminPriceInputs();
+        if (changed) {
+          renderProducts();
+          renderWishlist();
+          renderSearch(document.getElementById("searchInput") ? document.getElementById("searchInput").value : "");
+          updateTrayPriceLabels();
+        }
+      }
+
+      try {
+        const cachedPrices = localStorage.getItem(PRICES_STORAGE_KEY);
+        if (cachedPrices) applyPrices(JSON.parse(cachedPrices), false);
+      } catch (e) {}
+      syncAdminPriceInputs();
+
       loadEventState();
       renderHero();
       initTray();
@@ -3965,11 +4064,14 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
       renderSnowCream();
       renderFrozenSoap();
       renderFreeEvent();
+      updateTrayPriceLabels();
 
       if (window.BoboGasAPI && window.BoboGasAPI.isConfigured() && typeof window.BoboGasAPI.fetchState === "function") {
         window.BoboGasAPI.fetchState()
           .then((res) => {
-            if (!res || !res.ok || !res.claimed) return;
+            if (!res || !res.ok) return;
+            if (res.prices) applyPrices(res.prices, true);
+            if (!res.claimed) return;
             eventState.claimed = Object.assign({}, res.claimed);
             if (res.users && typeof res.users === "object") {
               Object.keys(res.users).forEach((accId) => {
@@ -4132,17 +4234,23 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
         showToast("核銷成功！已為你解鎖 +1 次已購加碼抽號資格！");
       });
 
-      document.getElementById("eventGenBoothCodeBtn").addEventListener("click", () => {
-        const code = generateOneTimeBoothCode();
-        document.getElementById("eventGeneratedCodeVal").textContent = code;
-        document.getElementById("eventGeneratedCodeBox").classList.remove("hidden");
-        showToast(`已生成攤位一次性核銷碼：${code}`);
-      });
+      const genBoothBtn = document.getElementById("eventGenBoothCodeBtn");
+      if (genBoothBtn) {
+        genBoothBtn.addEventListener("click", () => {
+          const code = generateOneTimeBoothCode();
+          document.getElementById("eventGeneratedCodeVal").textContent = code;
+          document.getElementById("eventGeneratedCodeBox").classList.remove("hidden");
+          showToast(`已生成攤位一次性核銷碼：${code}`);
+        });
+      }
 
-      document.getElementById("eventFillCodeBtn").addEventListener("click", () => {
-        const val = document.getElementById("eventGeneratedCodeVal").textContent.trim();
-        if (val) document.getElementById("eventCodeInput").value = val;
-      });
+      const fillCodeBtn = document.getElementById("eventFillCodeBtn");
+      if (fillCodeBtn) {
+        fillCodeBtn.addEventListener("click", () => {
+          const val = document.getElementById("eventGeneratedCodeVal").textContent.trim();
+          if (val) document.getElementById("eventCodeInput").value = val;
+        });
+      }
 
       document.getElementById("toggleNumberWallBtn").addEventListener("click", () => {
         document.getElementById("eventNumberWallPanel").classList.toggle("hidden");
@@ -4390,6 +4498,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
                 results: res.results || [],
                 stats: res.stats || {}
               };
+              if (res.prices) applyPrices(res.prices, true);
               if (noticeEl) noticeEl.classList.add("hidden");
               renderAdminStats();
               renderAdminTable();
@@ -4566,6 +4675,50 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
       document.getElementById("adminResetDrawsBtn").addEventListener("click", () => promptAdminReset("draws"));
       document.getElementById("adminResetCodesBtn").addEventListener("click", () => promptAdminReset("codes"));
       document.getElementById("adminResetAllBtn").addEventListener("click", () => promptAdminReset("all"));
+
+      const savePricesBtn = document.getElementById("adminSavePricesBtn");
+      if (savePricesBtn) {
+        savePricesBtn.addEventListener("click", async () => {
+          if (!adminAuth) return;
+          const lipVal = Number(document.getElementById("adminPriceLip").value);
+          const creamVal = Number(document.getElementById("adminPriceCream").value);
+          const soapVal = Number(document.getElementById("adminPriceSoap").value);
+          if (isNaN(lipVal) || lipVal <= 0 || isNaN(creamVal) || creamVal <= 0 || isNaN(soapVal) || soapVal <= 0) {
+            showToast("請輸入大於 0 的有效定價數字！");
+            return;
+          }
+          const newPrices = {
+            "p-single": Math.round(lipVal * 100) / 100,
+            "p-cream-single": Math.round(creamVal * 100) / 100,
+            "p-soap-single": Math.round(soapVal * 100) / 100
+          };
+          const origTxt = savePricesBtn.textContent;
+          savePricesBtn.disabled = true;
+          savePricesBtn.textContent = "儲存中...";
+          try {
+            if (window.BoboGasAPI && window.BoboGasAPI.isConfigured() && typeof window.BoboGasAPI.adminUpdatePrices === "function") {
+              const res = await window.BoboGasAPI.adminUpdatePrices(adminAuth.user, adminAuth.pass, newPrices);
+              if (!res || !res.ok) {
+                const hint = res && res.reason === "UNKNOWN_ACTION"
+                  ? "GAS 尚未更新版本，請於 Apps Script 執行「管理部署作業 → 建立新版本 → 部署」！"
+                  : ((res && res.message) || "寫入定價失敗，請稍後重試");
+                showToast(hint);
+                return;
+              }
+              applyPrices(res.prices || newPrices, true);
+              showToast(res.message || "商品定價已更新並同步至 Google 試算表！");
+            } else {
+              applyPrices(newPrices, true);
+              showToast("已更新本地商品定價！");
+            }
+          } catch (err) {
+            showToast("連線 GAS 更新定價失敗，請稍後重試");
+          } finally {
+            savePricesBtn.disabled = false;
+            savePricesBtn.textContent = origTxt;
+          }
+        });
+      }
 
       const openCartBtn = document.getElementById("openCartBtn");
       const closeCartBtn = document.getElementById("closeCartBtn");
