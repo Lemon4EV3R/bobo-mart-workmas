@@ -1646,17 +1646,23 @@
               return;
             }
             eventState.claimed = Object.assign({}, res.claimed);
-            if (res.myUser && eventState.currentUser) {
+            if (eventState.currentUser) {
               const localUser = eventState.users[eventState.currentUser] || {};
-              const remoteNums = Array.isArray(res.myUser.numbers) ? res.myUser.numbers : [];
-              const localNums = Array.isArray(localUser.numbers) ? localUser.numbers : [];
-              const mergedNums = Array.from(new Set([...localNums, ...remoteNums]));
-              eventState.users[eventState.currentUser] = {
-                name: res.myUser.name || localUser.name || eventState.currentUser,
-                numbers: mergedNums,
-                bonusUnlocked: Boolean(res.myUser.bonusUnlocked || localUser.bonusUnlocked),
-                extraGasDraws: localUser.extraGasDraws || 0
-              };
+              if (res.myUser) {
+                eventState.users[eventState.currentUser] = {
+                  name: res.myUser.name || localUser.name || eventState.currentUser,
+                  numbers: Array.isArray(res.myUser.numbers) ? res.myUser.numbers.slice() : [],
+                  bonusUnlocked: Boolean(res.myUser.bonusUnlocked),
+                  extraGasDraws: localUser.extraGasDraws || 0
+                };
+              } else {
+                eventState.users[eventState.currentUser] = {
+                  name: localUser.name || eventState.currentUser,
+                  numbers: [],
+                  bonusUnlocked: false,
+                  extraGasDraws: localUser.extraGasDraws || 0
+                };
+              }
             }
             if (res.users && typeof res.users === "object") {
               Object.keys(res.users).forEach((accId) => {
@@ -1785,14 +1791,19 @@
                 if (res.claimed) {
                   eventState.claimed = Object.assign({}, res.claimed);
                 }
+                const localUser = eventState.users[currentAcc] || {};
                 if (res.myUser) {
-                  const localUser = eventState.users[currentAcc] || {};
-                  const remoteNums = Array.isArray(res.myUser.numbers) ? res.myUser.numbers : [];
-                  const localNums = Array.isArray(localUser.numbers) ? localUser.numbers : [];
                   eventState.users[currentAcc] = {
                     name: res.myUser.name || localUser.name || currentAcc,
-                    numbers: Array.from(new Set([...localNums, ...remoteNums])),
-                    bonusUnlocked: Boolean(res.myUser.bonusUnlocked || localUser.bonusUnlocked),
+                    numbers: Array.isArray(res.myUser.numbers) ? res.myUser.numbers.slice() : [],
+                    bonusUnlocked: Boolean(res.myUser.bonusUnlocked),
+                    extraGasDraws: localUser.extraGasDraws || 0
+                  };
+                } else {
+                  eventState.users[currentAcc] = {
+                    name: localUser.name || currentAcc,
+                    numbers: [],
+                    bonusUnlocked: false,
                     extraGasDraws: localUser.extraGasDraws || 0
                   };
                 }
