@@ -1120,6 +1120,7 @@
 
     let eventState = JSON.parse(JSON.stringify(DEFAULT_EVENT_STATE));
     let eventRollingTimer = null;
+    let isEventSpinning = false;
     let verifiedGasCode = null;
 
     function loadEventState() {
@@ -1277,19 +1278,30 @@
         banner.classList.add("hidden");
       }
 
+      // Sync rolling display box with user's latest drawn number when not spinning
+      const rollingEl = document.getElementById("eventRollingNum");
+      if (rollingEl && !isEventSpinning) {
+        if (user && Array.isArray(user.numbers) && user.numbers.length) {
+          const latestNum = user.numbers[user.numbers.length - 1];
+          rollingEl.textContent = String(latestNum).padStart(2, "0");
+        } else {
+          rollingEl.textContent = "--";
+        }
+      }
+
       // Render 1-100 Number Wall
       const wall = document.getElementById("eventNumberWallGrid");
       if (wall) {
         let cells = "";
         for (let i = 1; i <= 100; i++) {
           const owner = eventState.claimed[String(i)];
-          const isMine = owner && owner === eventState.currentUser;
+          const isMine = (owner && owner === eventState.currentUser) || (user && Array.isArray(user.numbers) && user.numbers.includes(i));
           const isWinner = w && (w.lip === i || w.cream === i || w.soap === i);
           let cls = "bg-white/10 text-indigo-100";
           if (isWinner) cls = "bobo-red text-white ring-2 ring-amber-300";
           else if (isMine) cls = "bg-amber-400 text-neutral-950";
           else if (owner) cls = "bg-neutral-800/80 text-neutral-500 line-through";
-          cells += `<div title="${owner ? '已被 ' + escapeHtml(owner) + ' 抽走' : '尚未抽出'}" class="py-1.5 rounded text-center tabular-nums ${cls}">${i}</div>`;
+          cells += `<div title="${isMine ? '我的號碼' : (owner ? '已被 ' + escapeHtml(owner) + ' 抽走' : '尚未抽出')}" class="py-1.5 rounded text-center tabular-nums ${cls}">${i}</div>`;
         }
         wall.innerHTML = cells;
       }
@@ -1318,6 +1330,7 @@
       const numEl = document.getElementById("eventRollingNum");
       const displayBox = document.getElementById("eventNumberDisplay");
       drawBtn.disabled = true;
+      isEventSpinning = true;
       clearTimeout(eventRollingTimer);
       if (displayBox) displayBox.classList.remove("is-landed");
 
@@ -1357,6 +1370,7 @@
             user.numbers.push(chosenNum);
           }
           eventState.claimed[String(chosenNum)] = eventState.currentUser;
+          isEventSpinning = false;
           saveEventState();
           renderFreeEvent();
           if (window.confetti) {
@@ -1419,6 +1433,7 @@
 
       const spinPhase = () => {
         if (gasError) {
+          isEventSpinning = false;
           numEl.textContent = "--";
           renderFreeEvent();
           showToast("連線 Google 試算表失敗，請檢查網路後重試");
@@ -1429,6 +1444,7 @@
             if (gasResult.reason === "ALREADY_USED" || gasResult.reason === "NOT_FOUND") {
               verifiedGasCode = null;
             }
+            isEventSpinning = false;
             numEl.textContent = "--";
             renderFreeEvent();
             showToast(gasResult.message || "抽獎同步失敗，請稍後重試");
@@ -1632,9 +1648,12 @@
             eventState.claimed = Object.assign({}, res.claimed);
             if (res.myUser && eventState.currentUser) {
               const localUser = eventState.users[eventState.currentUser] || {};
+              const remoteNums = Array.isArray(res.myUser.numbers) ? res.myUser.numbers : [];
+              const localNums = Array.isArray(localUser.numbers) ? localUser.numbers : [];
+              const mergedNums = Array.from(new Set([...localNums, ...remoteNums]));
               eventState.users[eventState.currentUser] = {
                 name: res.myUser.name || localUser.name || eventState.currentUser,
-                numbers: Array.isArray(res.myUser.numbers) ? res.myUser.numbers : (localUser.numbers || []),
+                numbers: mergedNums,
                 bonusUnlocked: Boolean(res.myUser.bonusUnlocked || localUser.bonusUnlocked),
                 extraGasDraws: localUser.extraGasDraws || 0
               };
@@ -1716,19 +1735,24 @@
           return;
         }
         const rawId = loginRole === "teacher" ? `老師-${nameVal}` : `${classVal}-${nameVal}`;
+        const normRaw = rawId.replace(/\s+/g, "").toUpperCase();
+        const existingKey = Object.keys(eventState.users || {}).find(
+          (k) => k.replace(/\s+/g, "").toUpperCase() === normRaw
+        );
+        const accountKey = existingKey || rawId;
         const displayName = loginRole === "teacher" ? `${nameVal}（老師）` : `${nameVal}（學生）`;
-        if (!eventState.users[rawId]) {
-          eventState.users[rawId] = { name: displayName, numbers: [], bonusUnlocked: false };
+        if (!eventState.users[accountKey]) {
+          eventState.users[accountKey] = { name: displayName, numbers: [], bonusUnlocked: false };
         } else {
-          eventState.users[rawId].name = displayName;
+          eventState.users[accountKey].name = displayName;
         }
-        eventState.currentUser = rawId;
+        eventState.currentUser = accountKey;
         saveEventState();
         accInput.value = "";
         nickInput.value = "";
         renderFreeEvent();
         syncRemoteStateForCurrentUser();
-        showToast(`歡迎 ${eventState.users[rawId].name} 登入聖蛋活動！`);
+        showToast(`歡迎 ${eventState.users[accountKey].name} 登入聖蛋活動！`);
       });
 
       document.getElementById("eventLogoutBtn").addEventListener("click", () => {
