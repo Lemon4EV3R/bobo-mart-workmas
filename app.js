@@ -1762,6 +1762,121 @@
         showToast("已登出目前帳號，可切換其他帳號登入");
       });
 
+      async function showMyAccountNumbersModal() {
+        const currentAcc = eventState.currentUser;
+        if (!currentAcc) {
+          showToast("請先登入帳號再查看號碼！");
+          return;
+        }
+        const btn = document.getElementById("checkMyNumbersBtn");
+        const origTxt = btn ? btn.textContent : "";
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "查詢中...";
+        }
+        try {
+          if (window.BoboGasAPI && window.BoboGasAPI.isConfigured() && typeof window.BoboGasAPI.fetchState === "function") {
+            try {
+              const res = await window.BoboGasAPI.fetchState(currentAcc);
+              if (res && res.ok) {
+                if (Object.prototype.hasOwnProperty.call(res, "fridayWinners")) {
+                  eventState.fridayWinners = res.fridayWinners || null;
+                }
+                if (res.claimed) {
+                  eventState.claimed = Object.assign({}, res.claimed);
+                }
+                if (res.myUser) {
+                  const localUser = eventState.users[currentAcc] || {};
+                  const remoteNums = Array.isArray(res.myUser.numbers) ? res.myUser.numbers : [];
+                  const localNums = Array.isArray(localUser.numbers) ? localUser.numbers : [];
+                  eventState.users[currentAcc] = {
+                    name: res.myUser.name || localUser.name || currentAcc,
+                    numbers: Array.from(new Set([...localNums, ...remoteNums])),
+                    bonusUnlocked: Boolean(res.myUser.bonusUnlocked || localUser.bonusUnlocked),
+                    extraGasDraws: localUser.extraGasDraws || 0
+                  };
+                }
+                saveEventState();
+                renderFreeEvent();
+              }
+            } catch (e) {}
+          }
+
+          const user = getCurrentEventUser();
+          const nums = (user && Array.isArray(user.numbers)) ? user.numbers : [];
+          const maxDraws = getUserMaxDraws(user);
+          const left = Math.max(0, maxDraws - nums.length);
+          const w = eventState.fridayWinners;
+
+          let winText = "星期五下午（2026-12-18）開獎後將自動比對結果。";
+          if (w) {
+            const hits = [];
+            if (nums.includes(w.lip)) hits.push(`潤唇膏盲盒 (#${String(w.lip).padStart(2, "0")})`);
+            if (nums.includes(w.cream)) hits.push(`雪花膏盲盒 (#${String(w.cream).padStart(2, "0")})`);
+            if (nums.includes(w.soap)) hits.push(`凍結的嘟嘟鹿皂中皂 (#${String(w.soap).padStart(2, "0")})`);
+            winText = hits.length
+              ? `恭喜中獎！抽中：${hits.join("、")}，請於 12/18 下課後 30 分鐘內至四樓走廊攤位兌換！`
+              : "本次開獎結果尚未對中你的號碼，感謝支持校園義賣！";
+          }
+
+          const modal = document.getElementById("detailModal");
+          const content = document.getElementById("detailContent");
+          content.innerHTML = `
+            <div class="p-6 sm:p-8 text-center">
+              <div class="flex items-center justify-between mb-3">
+                <span class="bobo-red text-white text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-xs">MY LUCKY NUMBERS</span>
+                <button type="button" id="closeMyNumsXBtn" class="text-neutral-400 hover:text-neutral-900 font-bold">✕</button>
+              </div>
+              <h3 class="text-lg font-black text-neutral-950">${escapeHtml((user && user.name) || currentAcc)}</h3>
+              <p class="text-xs text-neutral-500 mt-0.5">帳號識別：${escapeHtml(currentAcc)} · 剩餘抽獎次數：<strong>${left}</strong></p>
+
+              <div class="my-5 flex flex-wrap items-center justify-center gap-3">
+                ${nums.length
+                  ? nums.map(n => `
+                    <div class="w-20 h-20 rounded-2xl bobo-navy border-2 border-amber-400 flex flex-col items-center justify-center shadow-md">
+                      <span class="text-[9px] font-bold text-amber-300 uppercase">NO.</span>
+                      <span class="text-3xl font-black text-white tabular-nums">${String(n).padStart(2, "0")}</span>
+                    </div>`).join("")
+                  : `<div class="py-4 px-6 rounded-xl bg-neutral-100 text-neutral-500 text-xs font-bold">此帳號尚未抽取任何幸運號碼</div>`}
+              </div>
+
+              <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-950 mb-5">${escapeHtml(winText)}</div>
+
+              <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <button type="button" id="jumpWallFromModalBtn" class="border border-neutral-300 hover:bg-neutral-100 text-neutral-800 text-xs font-extrabold px-5 py-2.5 rounded-full transition-colors">
+                  在 1–100 號碼牆查看
+                </button>
+                <button type="button" id="closeMyNumsBtn" class="bobo-red hover:bg-red-700 text-white text-xs font-extrabold px-6 py-2.5 rounded-full transition-colors">
+                  關閉
+                </button>
+              </div>
+            </div>
+          `;
+          modal.classList.remove("hidden");
+          document.getElementById("closeMyNumsXBtn").addEventListener("click", () => modal.classList.add("hidden"));
+          document.getElementById("closeMyNumsBtn").addEventListener("click", () => modal.classList.add("hidden"));
+          document.getElementById("jumpWallFromModalBtn").addEventListener("click", () => {
+            modal.classList.add("hidden");
+            const wallPanel = document.getElementById("eventNumberWallPanel");
+            if (wallPanel) {
+              wallPanel.classList.remove("hidden");
+              updateNumberWallToggleLabel();
+              wallPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+          });
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = origTxt || "查看我的號碼";
+          }
+        }
+      }
+
+      const checkMyNumsBtn = document.getElementById("checkMyNumbersBtn");
+      if (checkMyNumsBtn) {
+        checkMyNumsBtn.addEventListener("click", showMyAccountNumbersModal);
+      }
+
       document.getElementById("eventDrawBtn").addEventListener("click", handleEventDraw);
       const hiddenFridayBtn = document.getElementById("eventFridayDrawBtn");
       if (hiddenFridayBtn) {
