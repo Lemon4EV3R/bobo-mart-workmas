@@ -7,8 +7,8 @@
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png" />
-  <link rel="stylesheet" href="styles.css?v=20261213e" />
-  <link rel="stylesheet" href="theme.css?v=20261213e" />
+  <link rel="stylesheet" href="styles.css?v=20261213f" />
+  <link rel="stylesheet" href="theme.css?v=20261213f" />
 </head>
 <body class="antialiased selection:bg-red-600 selection:text-white">
 
@@ -588,6 +588,52 @@
             </ul>
           </div>
         </div>
+
+        <!-- Behind-the-Scenes Real Lab Photos -->
+        <div class="mt-10 pt-8 border-t border-neutral-200">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-bobo-red">BEHIND THE SCENES · 真實製作紀錄</span>
+              <h3 class="text-xl font-black tracking-tight text-neutral-950 mt-0.5">實驗室手作實拍紀錄</h3>
+            </div>
+            <span class="text-xs text-neutral-500 font-semibold">從容器貼紙、衛生控管到天然色素萃取，全程真實手作</span>
+          </div>
+
+          <div id="labPhotoGallery" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article class="group bg-neutral-50 border border-neutral-200 rounded-2xl overflow-hidden flex flex-col">
+              <div class="aspect-[4/3] bg-neutral-100 overflow-hidden relative">
+                <span class="absolute top-3 left-3 z-10 bobo-red text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-xs">01 · HANDCRAFTED</span>
+                <img src="assets/realCraftContainer.jpg" alt="容器也是親自手作" class="w-full h-full object-cover transition-transform duration-300" />
+              </div>
+              <div class="p-4 flex-1 flex flex-col">
+                <h4 class="text-sm font-black text-neutral-950 mb-1">容器也是親自手作</h4>
+                <p class="text-xs text-neutral-600 leading-relaxed">從管身貼紙排版、手工裁剪到逐一組裝，每個容器細節都由團隊親手打造。</p>
+              </div>
+            </article>
+
+            <article class="group bg-neutral-50 border border-neutral-200 rounded-2xl overflow-hidden flex flex-col">
+              <div class="aspect-[4/3] bg-neutral-100 overflow-hidden relative">
+                <span class="absolute top-3 left-3 z-10 bobo-red text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-xs">02 · LAB HYGIENE</span>
+                <img src="assets/realLabHygiene.jpg" alt="安全衛生・用著放心" class="w-full h-full object-cover transition-transform duration-300" />
+              </div>
+              <div class="p-4 flex-1 flex flex-col">
+                <h4 class="text-sm font-black text-neutral-950 mb-1">安全衛生・用著放心</h4>
+                <p class="text-xs text-neutral-600 leading-relaxed">全程於校園化學實驗室配戴手套製作，嚴格控溫攪拌並滿足衛生條件，使用更安心。</p>
+              </div>
+            </article>
+
+            <article class="group bg-neutral-50 border border-neutral-200 rounded-2xl overflow-hidden flex flex-col">
+              <div class="aspect-[4/3] bg-neutral-100 overflow-hidden relative">
+                <span class="absolute top-3 left-3 z-10 bobo-red text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-xs">03 · NATURAL PIGMENT</span>
+                <img src="assets/realSpinachExtract.jpg" alt="手工萃取菠菜汁・天然色素" class="w-full h-full object-cover transition-transform duration-300" />
+              </div>
+              <div class="p-4 flex-1 flex flex-col">
+                <h4 class="text-sm font-black text-neutral-950 mb-1">手工萃取菠菜汁・天然色素</h4>
+                <p class="text-xs text-neutral-600 leading-relaxed">以天然菠菜手工萃取植物色素調色，無人工化學色素添加，呈現純粹自然色澤。</p>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
     <!-- DETAILED EVENT & BLIND BOX RULES (Bottom of Page) -->
@@ -824,8 +870,8 @@
   <!-- Toast Notification -->
   <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-neutral-950 text-white text-xs font-bold px-5 py-3 rounded-full shadow-lg"></div>
 
-    <script src="gas-api.js?v=20261213e" defer></script>
-    <script src="app.js?v=20261213e" defer></script>
-    <script src="enhance.js?v=20261213e" defer></script>
+    <script src="gas-api.js?v=20261213f" defer></script>
+    <script src="app.js?v=20261213f" defer></script>
+    <script src="enhance.js?v=20261213f" defer></script>
 </body>
 </html>
