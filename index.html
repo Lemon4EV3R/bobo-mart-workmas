@@ -17,7 +17,7 @@
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 truncate">
         <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-        <span class="truncate">You are in <strong>Macao, China (中國澳門)</strong> · Currency: <strong>MOP$</strong> · 全館採盲盒隨機抽取（不可指定款式）</span>
+        <span class="truncate">You are in <strong>Macao, China (中國澳門)</strong> · Currency: <strong>MOP$</strong> · 攤位地點：<strong>四樓走廊</strong> · 全館採盲盒隨機抽取（不可指定款式）</span>
       </div>
       <button id="closeRegionBtn" type="button" aria-label="Close region notice" class="text-neutral-400 hover:text-white px-1.5 py-0.5 rounded">✕</button>
     </div>
@@ -72,6 +72,14 @@
   </header>
 
   <main id="top">
+    <!-- Eye-Catching Promo Banner Above Hero Preview -->
+    <div class="promo-hero-banner text-white px-4 py-3 text-center">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-4">
+        <span class="text-sm sm:text-base font-black tracking-wide">限時聖蛋活動，一次買兩個盲盒，第二個五折!!!!</span>
+        <span class="text-[11px] sm:text-xs font-bold bg-black/25 px-3 py-1 rounded-full">每個盲盒內有一粒醒神味道糖，讓你可以在聖誕繼續加班工作 · 展位：四樓走廊</span>
+      </div>
+    </div>
+
     <!-- Hero Carousel Section -->
     <section class="relative bg-neutral-100 overflow-hidden">
       <div class="max-w-7xl mx-auto">
@@ -132,13 +140,13 @@
         <!-- Series Switcher for BOBO NOW -->
         <div class="flex flex-wrap gap-2.5 mb-6">
           <button id="trayModeLipBtn" type="button" class="px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bobo-red text-white shadow transition-all">
-            潤唇膏盲盒端盒（5+1 隱藏 · MOP$<span data-price-pid="p-single">25</span>/抽）
+            潤唇膏盲盒端盒（5+1 隱藏 · <del class="price-orig">原價MOP$25</del> 現價優惠 MOP$<span data-price-pid="p-single">20</span>/抽）
           </button>
           <button id="trayModeCreamBtn" type="button" class="px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-white/10 text-indigo-100 hover:bg-white/20 transition-all">
-            雪花膏盲盒端盒（6 款透明罐 · MOP$<span data-price-pid="p-cream-single">28</span>/抽）
+            雪花膏盲盒端盒（6 款透明罐 · <del class="price-orig">原價MOP$25</del> 現價優惠 MOP$<span data-price-pid="p-cream-single">20</span>/抽）
           </button>
           <button id="trayModeSoapBtn" type="button" class="px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-white/10 text-indigo-100 hover:bg-white/20 transition-all">
-            凍結的嘟嘟鹿皂中皂端盒（6 款造型 · MOP$<span data-price-pid="p-soap-single">32</span>/抽）
+            凍結的嘟嘟鹿皂中皂端盒（6 款造型 · <del class="price-orig">原價MOP$25</del> 現價優惠 MOP$<span data-price-pid="p-soap-single">20</span>/抽）
           </button>
         </div>
 
@@ -147,7 +155,7 @@
           <div class="lg:col-span-7 bg-[#0d132b] border border-amber-400/40 rounded-2xl p-4 sm:p-6 shadow-xl">
             <div class="flex items-center justify-between text-[11px] text-amber-200/90 font-bold uppercase tracking-widest mb-4 pb-2 border-b border-white/10">
               <span id="trayHeaderTitle">MERRY WORKMAS 潤唇膏 · 12-BOX TRAY</span>
-              <span id="trayHeaderPrice">MOP$25.00 / PICK</span>
+              <span id="trayHeaderPrice"><del class="price-orig">MOP$25</del> 現價優惠 MOP$20.00 / PICK</span>
             </div>
             <div id="trayGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-3"></div>
           </div>
@@ -157,7 +165,7 @@
             <div id="boxActionPanel" class="bg-white text-neutral-950 rounded-2xl p-6 shadow-xl">
               <div class="flex items-center justify-between mb-3">
                 <span id="selectedBoxLabel" class="text-xs font-black uppercase tracking-widest text-bobo-red">請先在左側點選 1 個盲盒</span>
-                <span id="stagePriceLabel" class="text-xs font-bold text-neutral-500">MOP$25.00</span>
+                <span id="stagePriceLabel" class="text-xs font-bold text-neutral-500"><del class="price-orig">MOP$25</del> <span class="text-bobo-red font-black">現價優惠 MOP$20.00</span></span>
               </div>
 
               <div id="stagePreview" class="h-44 rounded-xl bg-neutral-100 flex flex-col items-center justify-center p-4 mb-4 text-center relative overflow-hidden">
@@ -208,6 +216,10 @@
           <h2 class="text-3xl sm:text-5xl font-black tracking-tight rainbow-text leading-tight py-1">
             免費獲取 · 限時聖蛋活動
           </h2>
+          <div class="candy-callout-banner mt-4 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black text-amber-200">
+            <span>🍬 攤位展區有提供免費糖果吃，為苦累了一天的你，加點甜</span>
+            <span class="bg-white/15 text-white text-[11px] px-2.5 py-0.5 rounded-full">展位地點：四樓走廊</span>
+          </div>
 
           <!-- Live Quota Progress Bar -->
           <div class="mt-6 max-w-xl mx-auto bg-white/5 border border-white/15 rounded-2xl p-4">
@@ -363,6 +375,9 @@
                 星期五下午 · 現場隨機開獎（抽出 3 個號碼）
               </button>
               <p class="text-center text-[11px] font-bold text-neutral-500 bg-neutral-100 rounded-full py-2.5 px-4">星期五下午由管理員於後台現場開獎並公佈於上方</p>
+              <div class="mt-2.5 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5 text-[11px] font-bold text-amber-950 text-center leading-relaxed">
+                兌獎要求：2026 年 12 月 18 日（星期五）下課後 30 分鐘內，於四樓走廊攤位找工作人員兌換
+              </div>
             </div>
           </div>
         </div>
@@ -435,7 +450,7 @@
                 <div class="text-xs font-black text-neutral-950">冬日雪景精品展示櫃陳列</div>
                 <div class="text-[11px] text-neutral-500">透明圓罐裝填雪白綿密霜體，6 款隨機密封出貨</div>
               </div>
-              <span class="text-xs font-black text-bobo-red shrink-0">MOP$<span data-price-pid="p-cream-single">28</span> / 抽</span>
+              <span class="text-xs font-black text-bobo-red shrink-0"><del class="price-orig text-neutral-400">原價MOP$25</del> 現價優惠 MOP$<span data-price-pid="p-cream-single">20</span> / 抽</span>
             </div>
           </div>
           <div class="lg:col-span-5 bg-neutral-100 rounded-2xl overflow-hidden border border-neutral-200 flex flex-col">
@@ -475,7 +490,7 @@
                 <div class="text-xs font-black text-neutral-950">極地冰川雪景展架預覽 · 6 款凍結的嘟嘟鹿</div>
                 <div class="text-[11px] text-neutral-500">全 6 款聖誕變裝嘟嘟鹿封存於晶透圓角甘油皂方塊中，燈光折射如冰雕般清透</div>
               </div>
-              <span class="text-xs font-black text-bobo-red shrink-0">MOP$<span data-price-pid="p-soap-single">32</span> / 抽</span>
+              <span class="text-xs font-black text-bobo-red shrink-0"><del class="price-orig text-neutral-400">原價MOP$25</del> 現價優惠 MOP$<span data-price-pid="p-soap-single">20</span> / 抽</span>
             </div>
           </div>
           <div class="lg:col-span-5 bg-white rounded-2xl overflow-hidden border border-neutral-200 flex flex-col shadow-xs">
@@ -565,9 +580,13 @@
                 <strong class="text-neutral-950 block mb-0.5">保存期限與安全警語（2026 Winter Rev.）</strong>
                 全系列皆為手工製作、無添加化學防腐劑與抗菌劑。潤唇膏與雪花膏建議於製作日起 3 個月內用完（雪花膏取用時請保持雙手潔淨乾燥）；皂中皂密封防出汗建議 6 個月內用完。本品僅供外用請勿吞食，首次使用請先於耳後或手腕內側局部測試，不適請即停用。
               </li>
+              <li class="pb-3 border-b border-neutral-200">
+                <strong class="text-neutral-950 block mb-0.5">澳門校園攤位領取說明（四樓走廊）</strong>
+                我們展位設於<strong>四樓走廊</strong>，全館支持 MOP$ 現場購買，現正推出「一次買兩個盲盒，第二個五折」，且攤位展區有提供免費糖果吃，為苦累了一天的你，加點甜！
+              </li>
               <li>
-                <strong class="text-neutral-950 block mb-0.5">澳門校園攤位領取說明</strong>
-                全館支持 MOP$ 現場購買，歡迎至校園化學專題攤位現場抽取實體盲盒！
+                <strong class="text-bobo-red block mb-0.5">售後與誠信營利聲明</strong>
+                所有商品一經發貨不經退換，小作坊誠實小本營利，若商品有任意問題或不滿意，敬請原諒。
               </li>
             </ul>
           </div>
@@ -587,7 +606,7 @@
               <li><strong>1. 參與資格：</strong>須先登入學生（班級＋姓名）或老師（姓名）帳號方可抽號，活動僅限<strong>前 100 名</strong>（1–100 號抽完即止）。</li>
               <li><strong>2. 抽號次數：</strong>每個帳號可免費抽取 <strong>1 次</strong>；凡於校園攤位購買過任一盲盒商品者，輸入現場一次性消費核銷碼（<code>XXX-XXX-0000</code>），可額外<strong>再抽 1 次</strong>！</li>
               <li><strong>3. 公佈時間：</strong>義賣活動最後一天（<strong>星期五下午</strong>）由管理員於現場隨機抽出 3 個中獎號碼（分別對應潤唇膏、雪花膏、皂中皂）。</li>
-              <li><strong>4. 現場兌獎：</strong>中獎者可於最後一天憑帳號與號碼，免費換取對應品項之<strong>買剩盲盒或商品</strong>；若該品項已全數售罄，則直接升級兌換<strong>北極加班部特別版商品</strong>！</li>
+              <li><strong>4. 現場兌獎：</strong>中獎者須於 <strong>2026 年 12 月 18 日（星期五）下課後 30 分鐘內</strong>，憑帳號與號碼前往<strong>四樓走廊</strong>攤位找工作人員兌換對應品項之<strong>買剩盲盒或商品</strong>；若該品項已全數售罄，則直接升級兌換<strong>北極加班部特別版商品</strong>！</li>
             </ul>
           </div>
 
@@ -597,8 +616,9 @@
             </h3>
             <ul class="space-y-2.5 text-xs sm:text-sm text-neutral-700 leading-relaxed">
               <li><strong>1. 隨機密封出貨：</strong>全館潤唇膏（含 1/12 純金隱藏款）、雪花膏與凍結的嘟嘟鹿皂中皂皆採不透明防劇透包裝，不開放指定款式單買。</li>
-              <li><strong>2. 線上搖盒排雷：</strong>BOBO NOW 抽取機可模擬 12 盒端盒搖盒排除 2 款並試手氣，實際商品請至澳門校園化學專題攤位現場購買抽取。</li>
+              <li><strong>2. 線上搖盒排雷與醒神糖果：</strong>BOBO NOW 抽取機可模擬 12 盒端盒搖盒排除 2 款並試手氣，實際商品請至<strong>四樓走廊</strong>攤位現場購買抽取。每個盲盒內有一粒醒神味道糖，讓你可以在聖誕繼續加班工作！</li>
               <li><strong>3. 保存期限與安全須知：</strong>全系列無添加防腐劑／抗菌劑，僅供外用請勿吞食，首次使用請先於耳後或手腕內側局部測試。潤唇膏與雪花膏建議於製作日起 3 個月內用完（置於陰涼避光處、雪花膏取用時請保持雙手潔淨乾燥）；皂中皂密封防出汗建議 6 個月內使用完畢。</li>
+              <li><strong>4. 售後說明：</strong>所有商品一經發貨不經退換，小作坊誠實小本營利，若商品有任意問題或不滿意，敬請原諒。</li>
             </ul>
           </div>
         </div>
@@ -634,8 +654,10 @@
         <div class="md:col-span-3 text-xs space-y-2">
           <div class="text-white font-extrabold uppercase tracking-wider mb-3">REGION &amp; PROJECT</div>
           <p class="text-neutral-400">Region: Macao, China (中國澳門)</p>
+          <p class="text-neutral-400">Booth: 四樓走廊（展區免費糖果供應中）</p>
           <p class="text-neutral-400">Currency: MOP$ (澳門元)</p>
           <p class="text-neutral-400">Series: MERRY WORKMAS 2026</p>
+          <p class="text-neutral-500 pt-1">所有商品一經發貨不經退換，小作坊誠實小本營利，若商品有任意問題或不滿意，敬請原諒。</p>
         </div>
       </div>
 
@@ -777,15 +799,15 @@
           <div class="admin-price-grid">
             <div>
               <label for="adminPriceLip" class="admin-label">手工潤唇膏盲盒 (MOP$)</label>
-              <input id="adminPriceLip" type="number" min="1" step="0.5" value="25" class="admin-input" />
+              <input id="adminPriceLip" type="number" min="1" step="0.5" value="20" class="admin-input" />
             </div>
             <div>
               <label for="adminPriceCream" class="admin-label">手工雪花膏盲盒 (MOP$)</label>
-              <input id="adminPriceCream" type="number" min="1" step="0.5" value="28" class="admin-input" />
+              <input id="adminPriceCream" type="number" min="1" step="0.5" value="20" class="admin-input" />
             </div>
             <div>
               <label for="adminPriceSoap" class="admin-label">凍結的嘟嘟鹿皂中皂 (MOP$)</label>
-              <input id="adminPriceSoap" type="number" min="1" step="0.5" value="32" class="admin-input" />
+              <input id="adminPriceSoap" type="number" min="1" step="0.5" value="20" class="admin-input" />
             </div>
           </div>
         </div>

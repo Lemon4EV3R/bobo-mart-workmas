@@ -184,33 +184,33 @@
     const LIPSTICK_LINEUP = [
       {
         id: "lip-01", series: "lip", code: "01", name: "每晚都鹿", en: "Overtime Reindeer",
-        scent: "草莓覆盆子", finish: "淺紅微透 · 鹿角浮雕", odds: "常規款",
+        scent: "玫瑰／櫻桃／櫻花（紅色系）", finish: "紅色系 · 鹿角浮雕", odds: "常規款",
         img: ASSETS.lip01, secret: false,
-        clue: "搖起來重量偏穩，聞起來隱約有甜甜的莓果香氣，像剛跑完通宵雪橇。"
+        clue: "搖起來重量偏穩，聞起來隱約有玫瑰、櫻桃與櫻花交織的甜美香氣，像剛跑完通宵雪橇。"
       },
       {
         id: "lip-02", series: "lip", code: "02", name: "凋零的雪", en: "Melting Snowman",
-        scent: "牛奶白桃", finish: "珠光白 · 雪花浮雕", odds: "常規款",
+        scent: "百合／茉莉", finish: "珠光白 · 雪花浮雕", odds: "常規款",
         img: ASSETS.lip02, secret: false,
-        clue: "採用乳油木果脂絲絨白膏體，帶細膩初雪珠光，溫和百搭。"
+        clue: "採用乳油木果脂絲絨白膏體，帶細膩初雪珠光與清雅百合茉莉花香，溫和百搭。"
       },
       {
         id: "lip-03", series: "lip", code: "03", name: "聖誕狂歡", en: "Santa Crunch Time",
-        scent: "甜橙香草", finish: "紅白斜條紋 · 拐杖糖工藝", odds: "常規款",
+        scent: "玫瑰／櫻桃／櫻花（紅色系）", finish: "紅色系 · 拐杖糖工藝", odds: "常規款",
         img: ASSETS.lip03, secret: false,
-        clue: "實驗室 35° 斜向分層灌模大作，拆開像聖誕拐杖糖一樣搶眼！"
+        clue: "實驗室 35° 斜向分層灌模大作，紅色系管體散發玫瑰櫻桃櫻花香氣，拆開像聖誕拐杖糖一樣搶眼！"
       },
       {
         id: "lip-04", series: "lip", code: "04", name: "斜眼看人", en: "Side-Eye Elf",
-        scent: "青蘋果果香", finish: "天然果綠 · 精靈笑臉管", odds: "常規款",
+        scent: "菠菜汁／檸檬／抹茶", finish: "天然果綠 · 精靈笑臉管", odds: "常規款",
         img: ASSETS.lip04, secret: false,
-        clue: "烘乾菠菜葉（天然葉綠素）／細抹茶低溫油萃果綠色配搞怪雙眼管身，溫和果香不刺激！"
+        clue: "天然菠菜汁、檸檬與抹茶調配出清新果綠色配搞怪雙眼管身，微酸茶香清爽醒腦！"
       },
       {
         id: "lip-05", series: "lip", code: "05", name: "永遠不累", en: "Caffeinated Gingerbread",
-        scent: "肉桂餅乾焦糖", finish: "焦糖橘紅 · 糖霜薑餅管", odds: "常規款",
+        scent: "玫瑰／櫻桃／櫻花（紅色系）", finish: "紅色系 · 糖霜薑餅管", odds: "常規款",
         img: ASSETS.lip05, secret: false,
-        clue: "暖冬顯白焦糖橘紅色，就像喝完三杯美式還能笑著加班的薑餅人。"
+        clue: "暖冬顯白紅色系配玫瑰、櫻桃、櫻花果香，就像喝完三杯美式還能笑著加班的薑餅人。"
       },
       {
         id: "lip-06", series: "lip", code: "06", name: "純金隱藏款", en: "GOLDEN SECRET EDITION",
@@ -305,34 +305,37 @@
         id: "p-single",
         name: "MERRY WORKMAS 手工潤唇膏盲盒（隨機 1 抽）",
         sub: "BOBO MART · 5 常規 + 1 純金隱藏 (1/12) · 不可指定款式",
-        price: 25,
+        origPrice: 25,
+        price: 20,
         category: "blindbox",
         trayMode: "lip",
         badge: "BLIND BOX",
         img: ASSETS.posterLipsticks,
-        specs: "淨重 5 g｜12.1 mm 管身｜60×60×95 mm 易撕拉條彩盒｜乳油木果脂＋白蜂蠟天然油萃配方，內含不透明防劇透鋁箔袋，全系列隨機出貨、不可指定款式。"
+        specs: "淨重 5 g｜12.1 mm 管身｜60×60×95 mm 易撕拉條彩盒｜乳油木果脂＋白蜂蠟天然油萃配方，每個盲盒內有一粒醒神味道糖，讓你可以在聖誕繼續加班工作！全系列隨機出貨、不可指定款式。"
       },
       {
         id: "p-cream-single",
         name: "MERRY WORKMAS 手工雪花膏盲盒（隨機 1 抽）",
         sub: "BOBO MART · 6 款吉祥物透明圓罐 (30 g) · 不可指定款式",
-        price: 28,
+        origPrice: 25,
+        price: 20,
         category: "cream",
         trayMode: "cream",
         badge: "BLIND BOX",
         img: ASSETS.snowcreamShowcase,
-        specs: "淨重 30 g｜簡約透明螺旋圓罐＋6 款聖誕加班吉祥物圓形蓋貼｜絲滑綿密雪花霜質地，隨機密封抽出 6 款之一，不可指定款式。"
+        specs: "淨重 30 g｜簡約透明螺旋圓罐＋6 款聖誕加班吉祥物圓形蓋貼｜絲滑綿密雪花霜質地，每個盲盒內有一粒醒神味道糖，讓你可以在聖誕繼續加班工作！隨機密封抽出 6 款之一，不可指定款式。"
       },
       {
         id: "p-soap-single",
         name: "MERRY WORKMAS「凍結的嘟嘟鹿」皂中皂盲盒（隨機 1 抽）",
         sub: "BOBO MART · 6 款聖誕變裝嘟嘟鹿 (80 g) · 不可指定款式",
-        price: 32,
+        origPrice: 25,
+        price: 20,
         category: "soap",
         trayMode: "soap",
         badge: "NEW · BLIND BOX",
         img: ASSETS.soapShowcase,
-        specs: "淨重 80 g｜晶透圓角甘油外層＋6 款立體聖誕變裝嘟嘟鹿內皂（聖誕老人、冰晶單片鏡、雪人、綠精靈、薑餅人、加班厭世款）｜溫和植物甘油潔膚，隨機密封抽出 6 款之一，不可指定款式。"
+        specs: "淨重 80 g｜晶透圓角甘油外層＋6 款立體聖誕變裝嘟嘟鹿內皂｜溫和植物甘油潔膚，每個盲盒內有一粒醒神味道糖，讓你可以在聖誕繼續加班工作！隨機密封抽出 6 款之一，不可指定款式。"
       }
     ];
 
@@ -472,23 +475,22 @@
       document.getElementById("trayModeCreamBtn").className = mode === "cream" ? activeCls : idleCls;
       document.getElementById("trayModeSoapBtn").className = mode === "soap" ? activeCls : idleCls;
 
-      const lipP = (PRODUCTS.find(p => p.id === "p-single") || { price: 25 }).price;
-      const creamP = (PRODUCTS.find(p => p.id === "p-cream-single") || { price: 28 }).price;
-      const soapP = (PRODUCTS.find(p => p.id === "p-soap-single") || { price: 32 }).price;
+      const lipProd = PRODUCTS.find(p => p.id === "p-single") || { origPrice: 25, price: 20 };
+      const creamProd = PRODUCTS.find(p => p.id === "p-cream-single") || { origPrice: 25, price: 20 };
+      const soapProd = PRODUCTS.find(p => p.id === "p-soap-single") || { origPrice: 25, price: 20 };
+      const activeProd = mode === "lip" ? lipProd : (mode === "cream" ? creamProd : soapProd);
+      const origP = activeProd.origPrice || 25;
+      const curP = activeProd.price;
 
       if (mode === "lip") {
         document.getElementById("trayHeaderTitle").textContent = "MERRY WORKMAS 潤唇膏 · 12-BOX TRAY";
-        document.getElementById("trayHeaderPrice").textContent = `MOP$${lipP.toFixed(2)} / PICK`;
-        document.getElementById("stagePriceLabel").textContent = `MOP$${lipP.toFixed(2)}`;
       } else if (mode === "cream") {
         document.getElementById("trayHeaderTitle").textContent = "MERRY WORKMAS 雪花膏 · 12-BOX TRAY";
-        document.getElementById("trayHeaderPrice").textContent = `MOP$${creamP.toFixed(2)} / PICK`;
-        document.getElementById("stagePriceLabel").textContent = `MOP$${creamP.toFixed(2)}`;
       } else {
         document.getElementById("trayHeaderTitle").textContent = "凍結的嘟嘟鹿 皂中皂 · 12-BOX TRAY";
-        document.getElementById("trayHeaderPrice").textContent = `MOP$${soapP.toFixed(2)} / PICK`;
-        document.getElementById("stagePriceLabel").textContent = `MOP$${soapP.toFixed(2)}`;
       }
+      document.getElementById("trayHeaderPrice").innerHTML = `<del class="price-orig">MOP$${origP}</del> 現價優惠 MOP$${curP.toFixed(2)} / PICK`;
+      document.getElementById("stagePriceLabel").innerHTML = `<del class="price-orig">MOP$${origP}</del> <span class="text-bobo-red font-black">現價優惠 MOP$${curP.toFixed(2)}</span>`;
       initTray();
       if (shouldScroll) {
         document.getElementById("bobo-now").scrollIntoView({ behavior: "smooth" });
@@ -765,7 +767,10 @@
               <h3 class="text-base font-black text-neutral-950 leading-snug mb-2 cursor-pointer hover:text-red-600 quick-view-trigger" data-pid="${p.id}">${p.name}</h3>
               <p class="text-xs text-neutral-600 leading-relaxed mb-4">${p.specs}</p>
               <div class="mt-auto pt-3 border-t border-neutral-100 flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xl font-black text-neutral-950">MOP$${p.price.toFixed(2)} <span class="text-xs font-semibold text-neutral-400">/ 抽</span></span>
+                <div>
+                  <span class="text-xs text-neutral-400 block"><del class="price-orig">原價 MOP$${p.origPrice || 25}</del></span>
+                  <span class="text-xl font-black text-bobo-red">現價優惠 MOP$${p.price.toFixed(2)} <span class="text-xs font-semibold text-neutral-400">/ 抽</span></span>
+                </div>
                 <div class="flex items-center gap-2">
                   <button type="button" data-draw="${p.trayMode}" class="draw-now-btn bobo-red hover:bg-red-700 text-white text-[11px] font-extrabold uppercase tracking-wider px-4 py-2 rounded-full transition-colors">線上搖盒</button>
                 </div>
@@ -962,7 +967,7 @@
             <img src="${p.img}" alt="${p.name}" class="w-16 h-16 object-contain bg-neutral-100 rounded-lg p-1.5 shrink-0" />
             <div class="flex-1 min-w-0">
               <div class="text-xs font-bold text-neutral-950 truncate">${p.name}</div>
-              <div class="text-xs font-black text-neutral-900 mt-0.5">MOP$${p.price.toFixed(2)}</div>
+              <div class="text-xs font-black text-neutral-900 mt-0.5"><del class="price-orig text-neutral-400">MOP$${p.origPrice || 25}</del> <span class="text-bobo-red">現價優惠 MOP$${p.price.toFixed(2)}</span></div>
               <div class="flex gap-2 mt-2">
                 <button type="button" data-draw="${p.trayMode}" class="wish-move bg-neutral-950 text-white text-[10px] font-bold uppercase px-3 py-1 rounded-full">線上搖盒</button>
                 <button type="button" data-rm="${p.id}" class="wish-rm text-[10px] font-bold text-neutral-500 hover:text-red-600">移除</button>
@@ -997,10 +1002,14 @@
             </div>
             <h3 class="text-lg font-black text-neutral-950 leading-snug">${p.name}</h3>
             <div class="text-xs text-neutral-500 mt-1">${p.sub}</div>
-            <div class="text-2xl font-black text-bobo-red my-3">MOP$${p.price.toFixed(2)}</div>
+            <div class="my-3 flex flex-wrap items-baseline gap-2">
+              <del class="price-orig text-sm text-neutral-400">原價 MOP$${p.origPrice || 25}</del>
+              <span class="text-2xl font-black text-bobo-red">現價優惠 MOP$${p.price.toFixed(2)}</span>
+            </div>
             <p class="text-xs text-neutral-600 leading-relaxed mb-4">${p.specs}</p>
             <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 text-[11px] text-amber-900 mb-5">
-              全系列無添加防腐劑／抗菌劑，僅供外用請勿吞食；潤唇膏／雪花膏建議 3 個月內用完、皂中皂密封保存建議 6 個月內用完，全系列採盲盒隨機出貨。
+              全系列無添加防腐劑／抗菌劑，僅供外用請勿吞食；潤唇膏／雪花膏建議 3 個月內用完、皂中皂密封保存建議 6 個月內用完，全系列採盲盒隨機出貨。<br/>
+              <strong>退換說明：</strong>所有商品一經發貨不經退換，小作坊誠實小本營利，若商品有任意問題或不滿意，敬請原諒。
             </div>
             <div class="mt-auto">
               <button type="button" id="detailDrawBtn" class="w-full bobo-red hover:bg-red-700 text-white text-xs font-extrabold uppercase tracking-wider py-3 rounded-full transition-colors">
@@ -1068,7 +1077,7 @@
             <div class="text-xs font-bold text-neutral-950 truncate">${p.name}</div>
             <div class="text-[11px] text-neutral-500 truncate">${p.sub}</div>
           </div>
-          <span class="text-xs font-black text-bobo-red shrink-0">MOP$${p.price.toFixed(2)}</span>
+          <span class="text-xs font-black text-bobo-red shrink-0"><del class="price-orig text-neutral-400">MOP$${p.origPrice || 25}</del> 現價優惠 MOP$${p.price.toFixed(2)}</span>
         </button>
       `).join("");
       box.querySelectorAll(".search-item").forEach(btn => {
@@ -1237,7 +1246,7 @@
         banner.classList.remove("hidden");
         if (hits.length) {
           banner.className = "rounded-xl p-3 mb-4 text-xs font-black text-center bg-emerald-100 text-emerald-900 border border-emerald-300";
-          banner.textContent = `恭喜中獎！你的帳號抽中：${hits.join("、")}，請於星期五下午憑帳號兌換！`;
+          banner.textContent = `恭喜中獎！你的帳號抽中：${hits.join("、")}，請於 2026 年 12 月 18 日（星期五）下課後 30 分鐘內，前往四樓走廊攤位找工作人員兌換！`;
         } else {
           banner.className = "rounded-xl p-3 mb-4 text-xs font-bold text-center bg-neutral-100 text-neutral-600";
           banner.textContent = `本次開獎結果尚未對中你的號碼（${user.numbers.join("、")}），感謝支持校園義賣！`;
@@ -1438,8 +1447,9 @@
         if (!prod) return;
         const hEl = document.getElementById("trayHeaderPrice");
         const sEl = document.getElementById("stagePriceLabel");
-        if (hEl) hEl.textContent = `MOP$${prod.price.toFixed(2)} / PICK`;
-        if (sEl) sEl.textContent = `MOP$${prod.price.toFixed(2)}`;
+        const origP = prod.origPrice || 25;
+        if (hEl) hEl.innerHTML = `<del class="price-orig">MOP$${origP}</del> 現價優惠 MOP$${prod.price.toFixed(2)} / PICK`;
+        if (sEl) sEl.innerHTML = `<del class="price-orig">MOP$${origP}</del> <span class="text-bobo-red font-black">現價優惠 MOP$${prod.price.toFixed(2)}</span>`;
       }
 
       function syncAdminPriceInputs() {
@@ -1490,10 +1500,7 @@
         }
       }
 
-      try {
-        const cachedPrices = localStorage.getItem(PRICES_STORAGE_KEY);
-        if (cachedPrices) applyPrices(JSON.parse(cachedPrices), false);
-      } catch (e) {}
+      // Keep fixed promo prices (MOP$20) on initial load instead of overriding with stale cached prices
       syncAdminPriceInputs();
       syncPriceBadges();
 
@@ -1514,7 +1521,6 @@
         window.BoboGasAPI.fetchState(eventState.currentUser)
           .then((res) => {
             if (!res || !res.ok) return;
-            if (res.prices) applyPrices(res.prices, true);
             if (!res.claimed) return;
             eventState.claimed = Object.assign({}, res.claimed);
             if (res.myUser && eventState.currentUser) {

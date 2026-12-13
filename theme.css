@@ -1308,6 +1308,27 @@ footer a:hover {
   transform: translateX(2px);
 }
 
+/* Promo Banner & Strikethrough Original Price */
+.promo-hero-banner {
+  background: linear-gradient(90deg, #b8000e, #e60012, #d97706, #e60012, #b8000e);
+  background-size: 250% 100%;
+  animation: rainbowShift 6s linear infinite;
+  box-shadow: 0 6px 20px -6px rgb(230 0 18 / 0.45);
+}
+
+.candy-callout-banner {
+  background: linear-gradient(135deg, rgb(251 191 36 / 0.16), rgb(230 0 18 / 0.18));
+  border: 1px solid rgb(251 191 36 / 0.45);
+  box-shadow: 0 8px 24px -10px rgb(251 191 36 / 0.35);
+}
+
+.price-orig {
+  text-decoration: line-through;
+  opacity: 0.65;
+  font-weight: 700;
+  margin-right: 4px;
+}
+
 /* Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
