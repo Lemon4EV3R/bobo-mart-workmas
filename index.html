@@ -7,8 +7,8 @@
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png" />
-  <link rel="stylesheet" href="styles.css?v=20261213h" />
-  <link rel="stylesheet" href="theme.css?v=20261213h" />
+  <link rel="stylesheet" href="styles.css?v=20261214a" />
+  <link rel="stylesheet" href="theme.css?v=20261214a" />
 </head>
 <body class="antialiased selection:bg-red-600 selection:text-white">
 
@@ -881,6 +881,28 @@
           </div>
         </div>
 
+        <!-- Admin Product Description Manager -->
+        <div class="admin-desc-box">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="text-xs font-black text-amber-300 uppercase tracking-wider">商品描述管理 · 同步 Google 試算表</div>
+            <button id="adminSaveDescsBtn" type="button" class="admin-btn-primary">儲存描述至試算表</button>
+          </div>
+          <div class="admin-desc-grid">
+            <div>
+              <label for="adminDescLip" class="admin-label">手工潤唇膏盲盒描述</label>
+              <textarea id="adminDescLip" rows="3" maxlength="500" class="admin-textarea" placeholder="輸入潤唇膏商品描述..."></textarea>
+            </div>
+            <div>
+              <label for="adminDescCream" class="admin-label">手工雪花膏盲盒描述</label>
+              <textarea id="adminDescCream" rows="3" maxlength="500" class="admin-textarea" placeholder="輸入雪花膏商品描述..."></textarea>
+            </div>
+            <div>
+              <label for="adminDescSoap" class="admin-label">凍結的嘟嘟鹿皂中皂描述</label>
+              <textarea id="adminDescSoap" rows="3" maxlength="500" class="admin-textarea" placeholder="輸入皂中皂商品描述..."></textarea>
+            </div>
+          </div>
+        </div>
+
         <!-- Data Tabs -->
         <div class="admin-tabs">
           <button id="adminTabDraws" type="button" class="admin-tab-btn is-active" data-tab="draws">抽獎紀錄 (UserDraws)</button>
@@ -896,8 +918,8 @@
   <!-- Toast Notification -->
   <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-neutral-950 text-white text-xs font-bold px-5 py-3 rounded-full shadow-lg"></div>
 
-    <script src="gas-api.js?v=20261213h" defer></script>
-    <script src="app.js?v=20261213h" defer></script>
-    <script src="enhance.js?v=20261213h" defer></script>
+    <script src="gas-api.js?v=20261214a" defer></script>
+    <script src="app.js?v=20261214a" defer></script>
+    <script src="enhance.js?v=20261214a" defer></script>
 </body>
 </html>

@@ -1491,6 +1491,7 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       const PRICES_STORAGE_KEY = "bobo_mart_prices_v1";
+      const DESCS_STORAGE_KEY = "bobo_mart_descs_v1";
 
       function updateTrayPriceLabels() {
         const pid = state.trayMode === "cream" ? "p-cream-single" : "p-single";
@@ -1551,11 +1552,54 @@
         }
       }
 
+      function syncAdminDescInputs() {
+        const lipEl = document.getElementById("adminDescLip");
+        const creamEl = document.getElementById("adminDescCream");
+        const soapEl = document.getElementById("adminDescSoap");
+        const lipP = PRODUCTS.find(p => p.id === "p-single");
+        const creamP = PRODUCTS.find(p => p.id === "p-cream-single");
+        const soapP = PRODUCTS.find(p => p.id === "p-soap-single");
+        if (lipEl && lipP) lipEl.value = lipP.specs;
+        if (creamEl && creamP) creamEl.value = creamP.specs;
+        if (soapEl && soapP) soapEl.value = soapP.specs;
+      }
+
+      function applyDescriptions(descMap, persist = true) {
+        if (!descMap || typeof descMap !== "object") return;
+        let changed = false;
+        PRODUCTS.forEach((p) => {
+          if (typeof descMap[p.id] === "string") {
+            const val = descMap[p.id].trim();
+            if (val && p.specs !== val) {
+              p.specs = val;
+              changed = true;
+            }
+          }
+        });
+        if (persist) {
+          try {
+            const snapshot = {};
+            PRODUCTS.forEach((p) => { snapshot[p.id] = p.specs; });
+            localStorage.setItem(DESCS_STORAGE_KEY, JSON.stringify(snapshot));
+          } catch (e) {}
+        }
+        syncAdminDescInputs();
+        if (changed) {
+          renderProducts();
+          renderSearch(document.getElementById("searchInput") ? document.getElementById("searchInput").value : "");
+        }
+      }
+
       try {
         const cachedPrices = localStorage.getItem(PRICES_STORAGE_KEY);
         if (cachedPrices) applyPrices(JSON.parse(cachedPrices), false);
       } catch (e) {}
+      try {
+        const cachedDescs = localStorage.getItem(DESCS_STORAGE_KEY);
+        if (cachedDescs) applyDescriptions(JSON.parse(cachedDescs), false);
+      } catch (e) {}
       syncAdminPriceInputs();
+      syncAdminDescInputs();
       syncPriceBadges();
 
       loadEventState();
@@ -1576,6 +1620,7 @@
           .then((res) => {
             if (!res || !res.ok) return;
             if (res.prices) applyPrices(res.prices, true);
+            if (res.descriptions) applyDescriptions(res.descriptions, true);
             if (Object.prototype.hasOwnProperty.call(res, "fridayWinners")) {
               eventState.fridayWinners = res.fridayWinners || null;
             }
@@ -2178,6 +2223,7 @@
                 stats: res.stats || {}
               };
               if (res.prices) applyPrices(res.prices, true);
+              if (res.descriptions) applyDescriptions(res.descriptions, true);
               if (Object.prototype.hasOwnProperty.call(res, "fridayWinners")) {
                 eventState.fridayWinners = res.fridayWinners || null;
                 saveEventState();
@@ -2269,6 +2315,7 @@
             stats: res.stats || {}
           };
           if (res.prices) applyPrices(res.prices, true);
+          if (res.descriptions) applyDescriptions(res.descriptions, true);
           if (Object.prototype.hasOwnProperty.call(res, "fridayWinners")) {
             eventState.fridayWinners = res.fridayWinners || null;
             saveEventState();
@@ -2465,6 +2512,50 @@
           } finally {
             savePricesBtn.disabled = false;
             savePricesBtn.textContent = origTxt;
+          }
+        });
+      }
+
+      const saveDescsBtn = document.getElementById("adminSaveDescsBtn");
+      if (saveDescsBtn) {
+        saveDescsBtn.addEventListener("click", async () => {
+          if (!adminAuth) return;
+          const lipDesc = (document.getElementById("adminDescLip")?.value || "").trim().slice(0, 500);
+          const creamDesc = (document.getElementById("adminDescCream")?.value || "").trim().slice(0, 500);
+          const soapDesc = (document.getElementById("adminDescSoap")?.value || "").trim().slice(0, 500);
+          if (!lipDesc || !creamDesc || !soapDesc) {
+            showToast("商品描述不可為空，請填寫完整內容！");
+            return;
+          }
+          const newDescs = {
+            "p-single": lipDesc,
+            "p-cream-single": creamDesc,
+            "p-soap-single": soapDesc
+          };
+          const origTxt = saveDescsBtn.textContent;
+          saveDescsBtn.disabled = true;
+          saveDescsBtn.textContent = "儲存中...";
+          try {
+            if (window.BoboGasAPI && window.BoboGasAPI.isConfigured() && typeof window.BoboGasAPI.adminUpdateDescriptions === "function") {
+              const res = await window.BoboGasAPI.adminUpdateDescriptions(adminAuth.user, adminAuth.pass, newDescs);
+              if (!res || !res.ok) {
+                const hint = res && res.reason === "UNKNOWN_ACTION"
+                  ? "GAS 尚未更新版本，請於 Apps Script 執行「管理部署作業 → 建立新版本 → 部署」！"
+                  : ((res && res.message) || "寫入商品描述失敗，請稍後重試");
+                showToast(hint);
+                return;
+              }
+              applyDescriptions(res.descriptions || newDescs, true);
+              showToast(res.message || "商品描述已更新並同步至 Google 試算表！");
+            } else {
+              applyDescriptions(newDescs, true);
+              showToast("已更新本地商品描述！");
+            }
+          } catch (err) {
+            showToast("連線 GAS 更新商品描述失敗，請稍後重試");
+          } finally {
+            saveDescsBtn.disabled = false;
+            saveDescsBtn.textContent = origTxt;
           }
         });
       }

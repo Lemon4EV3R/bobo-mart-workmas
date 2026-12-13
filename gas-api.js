@@ -169,6 +169,15 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
         prices: prices || {},
         deviceId: getDeviceId()
       });
+    },
+    adminUpdateDescriptions: function (adminUser, adminPass, descriptions) {
+      return postGas({
+        action: "admin_update_descriptions",
+        adminUser: String(adminUser || ""),
+        adminPass: String(adminPass || ""),
+        descriptions: descriptions || {},
+        deviceId: getDeviceId()
+      });
     }
   };
 })();

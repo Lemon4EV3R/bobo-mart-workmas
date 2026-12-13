@@ -678,7 +678,8 @@ footer {
   line-height: 1.6;
 }
 
-.admin-price-box {
+.admin-price-box,
+.admin-desc-box {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(251, 191, 36, 0.28);
   border-radius: 14px;
@@ -690,6 +691,30 @@ footer {
   display: grid;
   grid-template-columns: 1fr;
   gap: 10px;
+}
+
+.admin-desc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.admin-textarea {
+  width: 100%;
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #ffffff;
+  resize: vertical;
+}
+
+.admin-textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgb(251 191 36 / 0.22);
 }
 
 @media (min-width: 640px) {
