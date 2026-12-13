@@ -305,7 +305,7 @@
         id: "p-single",
         name: "MERRY WORKMAS 手工潤唇膏盲盒（隨機 1 抽）",
         sub: "BOBO MART · 5 常規 + 1 純金隱藏 (1/12) · 不可指定款式",
-        origPrice: 25,
+        origPrice: 30,
         price: 20,
         category: "blindbox",
         trayMode: "lip",
@@ -317,7 +317,7 @@
         id: "p-cream-single",
         name: "MERRY WORKMAS 手工雪花膏盲盒（隨機 1 抽）",
         sub: "BOBO MART · 6 款吉祥物透明圓罐 (30 g) · 不可指定款式",
-        origPrice: 25,
+        origPrice: 30,
         price: 20,
         category: "cream",
         trayMode: "cream",
@@ -329,7 +329,7 @@
         id: "p-soap-single",
         name: "MERRY WORKMAS「凍結的嘟嘟鹿」皂中皂盲盒（隨機 1 抽）",
         sub: "BOBO MART · 6 款聖誕變裝嘟嘟鹿 (80 g) · 不可指定款式",
-        origPrice: 25,
+        origPrice: 30,
         price: 20,
         category: "soap",
         trayMode: "soap",
@@ -475,11 +475,11 @@
       document.getElementById("trayModeCreamBtn").className = mode === "cream" ? activeCls : idleCls;
       document.getElementById("trayModeSoapBtn").className = mode === "soap" ? activeCls : idleCls;
 
-      const lipProd = PRODUCTS.find(p => p.id === "p-single") || { origPrice: 25, price: 20 };
-      const creamProd = PRODUCTS.find(p => p.id === "p-cream-single") || { origPrice: 25, price: 20 };
-      const soapProd = PRODUCTS.find(p => p.id === "p-soap-single") || { origPrice: 25, price: 20 };
+      const lipProd = PRODUCTS.find(p => p.id === "p-single") || { origPrice: 30, price: 20 };
+      const creamProd = PRODUCTS.find(p => p.id === "p-cream-single") || { origPrice: 30, price: 20 };
+      const soapProd = PRODUCTS.find(p => p.id === "p-soap-single") || { origPrice: 30, price: 20 };
       const activeProd = mode === "lip" ? lipProd : (mode === "cream" ? creamProd : soapProd);
-      const origP = activeProd.origPrice || 25;
+      const origP = activeProd.origPrice || 30;
       const curP = activeProd.price;
 
       if (mode === "lip") {
@@ -768,7 +768,7 @@
               <p class="text-xs text-neutral-600 leading-relaxed mb-4">${p.specs}</p>
               <div class="mt-auto pt-3 border-t border-neutral-100 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span class="text-xs text-neutral-400 block"><del class="price-orig">原價 MOP$${p.origPrice || 25}</del></span>
+                  <span class="text-xs text-neutral-400 block"><del class="price-orig">原價 MOP$${p.origPrice || 30}</del></span>
                   <span class="text-xl font-black text-bobo-red">現價優惠 MOP$${p.price.toFixed(2)} <span class="text-xs font-semibold text-neutral-400">/ 抽</span></span>
                 </div>
                 <div class="flex items-center gap-2">
@@ -967,7 +967,7 @@
             <img src="${p.img}" alt="${p.name}" class="w-16 h-16 object-contain bg-neutral-100 rounded-lg p-1.5 shrink-0" />
             <div class="flex-1 min-w-0">
               <div class="text-xs font-bold text-neutral-950 truncate">${p.name}</div>
-              <div class="text-xs font-black text-neutral-900 mt-0.5"><del class="price-orig text-neutral-400">MOP$${p.origPrice || 25}</del> <span class="text-bobo-red">現價優惠 MOP$${p.price.toFixed(2)}</span></div>
+              <div class="text-xs font-black text-neutral-900 mt-0.5"><del class="price-orig text-neutral-400">MOP$${p.origPrice || 30}</del> <span class="text-bobo-red">現價優惠 MOP$${p.price.toFixed(2)}</span></div>
               <div class="flex gap-2 mt-2">
                 <button type="button" data-draw="${p.trayMode}" class="wish-move bg-neutral-950 text-white text-[10px] font-bold uppercase px-3 py-1 rounded-full">線上搖盒</button>
                 <button type="button" data-rm="${p.id}" class="wish-rm text-[10px] font-bold text-neutral-500 hover:text-red-600">移除</button>
@@ -1003,7 +1003,7 @@
             <h3 class="text-lg font-black text-neutral-950 leading-snug">${p.name}</h3>
             <div class="text-xs text-neutral-500 mt-1">${p.sub}</div>
             <div class="my-3 flex flex-wrap items-baseline gap-2">
-              <del class="price-orig text-sm text-neutral-400">原價 MOP$${p.origPrice || 25}</del>
+              <del class="price-orig text-sm text-neutral-400">原價 MOP$${p.origPrice || 30}</del>
               <span class="text-2xl font-black text-bobo-red">現價優惠 MOP$${p.price.toFixed(2)}</span>
             </div>
             <p class="text-xs text-neutral-600 leading-relaxed mb-4">${p.specs}</p>
@@ -1077,7 +1077,7 @@
             <div class="text-xs font-bold text-neutral-950 truncate">${p.name}</div>
             <div class="text-[11px] text-neutral-500 truncate">${p.sub}</div>
           </div>
-          <span class="text-xs font-black text-bobo-red shrink-0"><del class="price-orig text-neutral-400">MOP$${p.origPrice || 25}</del> 現價優惠 MOP$${p.price.toFixed(2)}</span>
+          <span class="text-xs font-black text-bobo-red shrink-0"><del class="price-orig text-neutral-400">MOP$${p.origPrice || 30}</del> 現價優惠 MOP$${p.price.toFixed(2)}</span>
         </button>
       `).join("");
       box.querySelectorAll(".search-item").forEach(btn => {
@@ -1447,7 +1447,7 @@
         if (!prod) return;
         const hEl = document.getElementById("trayHeaderPrice");
         const sEl = document.getElementById("stagePriceLabel");
-        const origP = prod.origPrice || 25;
+        const origP = prod.origPrice || 30;
         if (hEl) hEl.innerHTML = `<del class="price-orig">MOP$${origP}</del> 現價優惠 MOP$${prod.price.toFixed(2)} / PICK`;
         if (sEl) sEl.innerHTML = `<del class="price-orig">MOP$${origP}</del> <span class="text-bobo-red font-black">現價優惠 MOP$${prod.price.toFixed(2)}</span>`;
       }
@@ -1500,7 +1500,10 @@
         }
       }
 
-      // Keep fixed promo prices (MOP$20) on initial load instead of overriding with stale cached prices
+      try {
+        const cachedPrices = localStorage.getItem(PRICES_STORAGE_KEY);
+        if (cachedPrices) applyPrices(JSON.parse(cachedPrices), false);
+      } catch (e) {}
       syncAdminPriceInputs();
       syncPriceBadges();
 
@@ -1521,6 +1524,7 @@
         window.BoboGasAPI.fetchState(eventState.currentUser)
           .then((res) => {
             if (!res || !res.ok) return;
+            if (res.prices) applyPrices(res.prices, true);
             if (!res.claimed) return;
             eventState.claimed = Object.assign({}, res.claimed);
             if (res.myUser && eventState.currentUser) {
