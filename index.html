@@ -7,8 +7,8 @@
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png" />
-  <link rel="stylesheet" href="styles.css?v=20261213f" />
-  <link rel="stylesheet" href="theme.css?v=20261213f" />
+  <link rel="stylesheet" href="styles.css?v=20261213g" />
+  <link rel="stylesheet" href="theme.css?v=20261213g" />
 </head>
 <body class="antialiased selection:bg-red-600 selection:text-white">
 
@@ -704,13 +704,38 @@
         </div>
       </div>
 
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
-        <span>© 2026 BOBO MART · Macao High School Chemistry Blind Box Project.</span>
-        <div class="flex items-center gap-4">
+      <div class="mop-footer-bottom pt-6 flex flex-col lg:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+          <span>© 2026 BOBO MART · Macao High School Chemistry Blind Box Project.</span>
           <button type="button" class="open-admin-trigger text-neutral-400 hover:text-amber-300 font-bold transition-colors">管理員後台</button>
           <a href="#top" class="text-neutral-300 hover:text-white font-bold uppercase tracking-wider flex items-center gap-1">
             Back to top <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
           </a>
+        </div>
+
+        <!-- Pop Mart Style Playful MOP Cash Payment Badges -->
+        <div class="mop-pay-strip flex flex-col items-center lg:items-end gap-1.5">
+          <span class="text-[10px] font-bold tracking-wider text-neutral-400">支援付款方式（現金限定 · 最大收 MOP$100）</span>
+          <div class="flex flex-wrap items-center justify-center gap-1.5">
+            <span class="mop-pay-badge is-coin" title="MOP$1 硬幣">
+              <img src="assets/pay-mop-1-coin.jpg" alt="MOP$1 硬幣" />
+            </span>
+            <span class="mop-pay-badge is-coin" title="MOP$5 硬幣">
+              <img src="assets/pay-mop-5-coin.jpg" alt="MOP$5 硬幣" />
+            </span>
+            <span class="mop-pay-badge" title="MOP$10 紙幣">
+              <img src="assets/pay-mop-10.jpg" alt="MOP$10 紙幣" />
+            </span>
+            <span class="mop-pay-badge" title="MOP$20 紙幣">
+              <img src="assets/pay-mop-20.jpg" alt="MOP$20 紙幣" />
+            </span>
+            <span class="mop-pay-badge" title="MOP$50 紙幣">
+              <img src="assets/pay-mop-50.jpg" alt="MOP$50 紙幣" />
+            </span>
+            <span class="mop-pay-badge" title="MOP$100 紙幣（本店最大面額）">
+              <img src="assets/pay-mop-100.jpg" alt="MOP$100 紙幣" />
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -870,8 +895,8 @@
   <!-- Toast Notification -->
   <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-neutral-950 text-white text-xs font-bold px-5 py-3 rounded-full shadow-lg"></div>
 
-    <script src="gas-api.js?v=20261213f" defer></script>
-    <script src="app.js?v=20261213f" defer></script>
-    <script src="enhance.js?v=20261213f" defer></script>
+    <script src="gas-api.js?v=20261213g" defer></script>
+    <script src="app.js?v=20261213g" defer></script>
+    <script src="enhance.js?v=20261213g" defer></script>
 </body>
 </html>
