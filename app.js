@@ -146,7 +146,7 @@
       {
         tag: "BLIND BOX ONLY · 12.10",
         title: "MERRY WORKMAS<br/>北極加班部盲盒",
-        desc: "全館採盲盒隨機抽取、不開放指定單買！推出「手工潤唇膏」、「手工雪花膏」與「凍結的嘟嘟鹿皂中皂」三大聖誕限定盲盒系列，澳門校園獨家開抽。",
+        desc: "潤唇膏與雪花膏採盲盒隨機抽取、不開放指定單買；「凍結的嘟嘟鹿皂中皂」改為單賣可挑款，澳門校園四樓走廊獨家販售。",
         ctaText: "PICK NOW · 立即搖盒",
         ctaHref: "#bobo-now",
         img: ASSETS.heroDisplay,
@@ -171,9 +171,9 @@
         quickProductId: "p-cream-single"
       },
       {
-        tag: "NEW · SOAP-IN-SOAP BLIND BOX",
-        title: "凍結的嘟嘟鹿<br/>手工冰晶皂中皂盲盒",
-        desc: "6 款聖誕變裝嘟嘟鹿封存於晶透圓角甘油皂方塊中，搭配極地冰川雪景展架視覺！全系列採盲盒隨機抽取，不可指定款式。",
+        tag: "NEW · SINGLE SALE 單賣",
+        title: "凍結的嘟嘟鹿<br/>手工冰晶皂中皂（單賣）",
+        desc: "6 款聖誕變裝嘟嘟鹿封存於晶透圓角甘油皂方塊中，搭配極地冰川雪景展架視覺！無盲盒包裝，現場單賣可直接挑選款式。",
         ctaText: "探索皂中皂專區",
         ctaHref: "#frozen-soap-series",
         img: ASSETS.soapShowcase,
@@ -263,37 +263,37 @@
     const SOAP_LINEUP = [
       {
         id: "soap-01", series: "soap", code: "01", name: "聖誕老人嘟嘟鹿", tag: "SANTA DEER",
-        scent: "暖冬甜橙肉桂", finish: "高透甘油方塊 · 紅袍白鬍內皂", odds: "隨機款 1/6",
+        scent: "暖冬甜橙肉桂", finish: "高透甘油方塊 · 紅袍白鬍內皂", odds: "單賣可挑款",
         img: ASSETS.soap01, secret: false,
         clue: "盒內重量最沉穩，據說戴著大紅聖誕帽與金扣腰帶。"
       },
       {
         id: "soap-02", series: "soap", code: "02", name: "冰晶單片鏡嘟嘟鹿", tag: "ICE CRYSTAL",
-        scent: "冷冽雪松海鹽", finish: "冰藍透光方塊 · 水晶切面內皂", odds: "隨機款 1/6",
+        scent: "冷冽雪松海鹽", finish: "冰藍透光方塊 · 水晶切面內皂", odds: "單賣可挑款",
         img: ASSETS.soap02, secret: false,
         clue: "整顆散發淡雅冰藍透光感，還戴著金色單片眼鏡超優雅！"
       },
       {
         id: "soap-03", series: "soap", code: "03", name: "雪人嘟嘟鹿", tag: "SNOWMAN DEER",
-        scent: "牛奶白茶初雪", finish: "高透甘油方塊 · 蘿蔔鼻雪白內皂", odds: "隨機款 1/6",
+        scent: "牛奶白茶初雪", finish: "高透甘油方塊 · 蘿蔔鼻雪白內皂", odds: "單賣可挑款",
         img: ASSETS.soap03, secret: false,
         clue: "有著可愛胡蘿蔔鼻子與淺藍圍巾，洗起來像捧著一團軟雪。"
       },
       {
         id: "soap-04", series: "soap", code: "04", name: "綠精靈嘟嘟鹿", tag: "ELF DEER",
-        scent: "青蘋果森林香", finish: "高透甘油方塊 · 綠精靈帽內皂", odds: "隨機款 1/6",
+        scent: "青蘋果森林香", finish: "高透甘油方塊 · 綠精靈帽內皂", odds: "單賣可挑款",
         img: ASSETS.soap04, secret: false,
         clue: "戴著金色小鈴鐺精靈帽，帶著清新果香陪你洗去疲憊。"
       },
       {
         id: "soap-05", series: "soap", code: "05", name: "薑餅人嘟嘟鹿", tag: "GINGERBREAD",
-        scent: "焦糖餅乾香草", finish: "高透甘油方塊 · 白糖霜紅鼻內皂", odds: "隨機款 1/6",
+        scent: "焦糖餅乾香草", finish: "高透甘油方塊 · 白糖霜紅鼻內皂", odds: "單賣可挑款",
         img: ASSETS.soap05, secret: false,
         clue: "餅乾棕色配立體白色糖霜線條與紅鼻子，看起來香甜可口！"
       },
       {
         id: "soap-06", series: "soap", code: "06", name: "加班厭世嘟嘟鹿", tag: "OVERTIME DEER",
-        scent: "白桃木質調", finish: "高透甘油方塊 · 綠圍巾禮盒內皂", odds: "隨機款 1/6",
+        scent: "白桃木質調", finish: "高透甘油方塊 · 綠圍巾禮盒內皂", odds: "單賣可挑款",
         img: ASSETS.soap06, secret: false,
         clue: "抱著紅禮物盒一臉半夜加班的厭世眼神，是本系列人氣搞笑擔當！"
       }
@@ -327,15 +327,15 @@
       },
       {
         id: "p-soap-single",
-        name: "MERRY WORKMAS「凍結的嘟嘟鹿」皂中皂盲盒（隨機 1 抽）",
-        sub: "BOBO MART · 6 款聖誕變裝嘟嘟鹿 (80 g) · 不可指定款式",
+        name: "MERRY WORKMAS「凍結的嘟嘟鹿」手工皂中皂（單賣）",
+        sub: "BOBO MART · 6 款聖誕變裝嘟嘟鹿 (80 g) · 現場單賣可挑選款式",
         origPrice: 30,
         price: 20,
         category: "soap",
-        trayMode: "soap",
-        badge: "NEW · BLIND BOX",
+        trayMode: null,
+        badge: "SINGLE SALE · 單賣",
         img: ASSETS.soapShowcase,
-        specs: "淨重 80 g｜晶透圓角甘油外層＋6 款立體聖誕變裝嘟嘟鹿內皂｜溫和植物甘油潔膚，每個盲盒內有一粒醒神味道糖，讓你可以在聖誕繼續加班工作！隨機密封抽出 6 款之一，不可指定款式。"
+        specs: "淨重 80 g｜晶透圓角甘油外層＋6 款立體聖誕變裝嘟嘟鹿內皂｜溫和植物甘油潔膚，無盲盒包裝、現場單賣可直接挑選款式（每人每件附一粒醒神味道糖，讓你可以在聖誕繼續加班工作！）。"
       }
     ];
 
@@ -350,7 +350,7 @@
         id: "m-deer", name: "誕我很恆響鹿", role: "夜班雪橇快遞員",
         quote: "「黑眼圈不是畫的，是昨晚又被臨時加派三趟北極快遞。」",
         bio: "抱著禮物盒一臉厭世的超級打工人，雖然嘴上抱怨不想上班，但送禮準點率始終保持 100%。",
-        img: ASSETS.mascotDeer, productId: "p-single", pairedStyle: "01 每晚都鹿潤唇膏 / 恆響鹿雪花膏 / 凍結的嘟嘟鹿皂中皂（盲盒隨機）"
+        img: ASSETS.mascotDeer, productId: "p-single", pairedStyle: "01 每晚都鹿潤唇膏 / 恆響鹿雪花膏 / 凍結的嘟嘟鹿皂中皂（單賣）"
       },
       {
         id: "m-snowman", name: "人型求抱抱雪人", role: "冷氣房實習生",
@@ -468,26 +468,25 @@
     }
 
     function switchTrayMode(mode, shouldScroll = false) {
-      state.trayMode = mode;
+      const safeMode = mode === "cream" ? "cream" : "lip";
+      state.trayMode = safeMode;
       const activeCls = "px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bobo-red text-white shadow transition-all";
       const idleCls = "px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-white/10 text-indigo-100 hover:bg-white/20 transition-all";
-      document.getElementById("trayModeLipBtn").className = mode === "lip" ? activeCls : idleCls;
-      document.getElementById("trayModeCreamBtn").className = mode === "cream" ? activeCls : idleCls;
-      document.getElementById("trayModeSoapBtn").className = mode === "soap" ? activeCls : idleCls;
+      const lipBtn = document.getElementById("trayModeLipBtn");
+      const creamBtn = document.getElementById("trayModeCreamBtn");
+      if (lipBtn) lipBtn.className = safeMode === "lip" ? activeCls : idleCls;
+      if (creamBtn) creamBtn.className = safeMode === "cream" ? activeCls : idleCls;
 
       const lipProd = PRODUCTS.find(p => p.id === "p-single") || { origPrice: 30, price: 20 };
       const creamProd = PRODUCTS.find(p => p.id === "p-cream-single") || { origPrice: 30, price: 20 };
-      const soapProd = PRODUCTS.find(p => p.id === "p-soap-single") || { origPrice: 30, price: 20 };
-      const activeProd = mode === "lip" ? lipProd : (mode === "cream" ? creamProd : soapProd);
+      const activeProd = safeMode === "lip" ? lipProd : creamProd;
       const origP = activeProd.origPrice || 30;
       const curP = activeProd.price;
 
-      if (mode === "lip") {
+      if (safeMode === "lip") {
         document.getElementById("trayHeaderTitle").textContent = "MERRY WORKMAS 潤唇膏 · 12-BOX TRAY";
-      } else if (mode === "cream") {
-        document.getElementById("trayHeaderTitle").textContent = "MERRY WORKMAS 雪花膏 · 12-BOX TRAY";
       } else {
-        document.getElementById("trayHeaderTitle").textContent = "凍結的嘟嘟鹿 皂中皂 · 12-BOX TRAY";
+        document.getElementById("trayHeaderTitle").textContent = "MERRY WORKMAS 雪花膏 · 12-BOX TRAY";
       }
       document.getElementById("trayHeaderPrice").innerHTML = `<del class="price-orig">MOP$${origP}</del> 現價優惠 MOP$${curP.toFixed(2)} / PICK`;
       document.getElementById("stagePriceLabel").innerHTML = `<del class="price-orig">MOP$${origP}</del> <span class="text-bobo-red font-black">現價優惠 MOP$${curP.toFixed(2)}</span>`;
@@ -509,10 +508,8 @@
           LIPSTICK_LINEUP[Math.floor(Math.random() * 5)],
           LIPSTICK_LINEUP[5]
         ];
-      } else if (state.trayMode === "cream") {
-        pool = [...SNOW_CREAM_LINEUP, ...SNOW_CREAM_LINEUP];
       } else {
-        pool = [...SOAP_LINEUP, ...SOAP_LINEUP];
+        pool = [...SNOW_CREAM_LINEUP, ...SNOW_CREAM_LINEUP];
       }
       for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -567,7 +564,7 @@
       const grid = document.getElementById("trayGrid");
       const remaining = state.tray.filter(b => !b.opened).length;
       document.getElementById("trayRemaining").textContent = `${remaining} / 12`;
-      const seriesLabel = state.trayMode === "lip" ? "LIP BALM" : (state.trayMode === "cream" ? "SNOW CREAM" : "FROZEN SOAP");
+      const seriesLabel = state.trayMode === "lip" ? "LIP BALM" : "SNOW CREAM";
 
       grid.innerHTML = state.tray.map(box => {
         const isSelected = state.selectedBoxIdx === box.index;
@@ -610,7 +607,7 @@
       const hintText = document.getElementById("hintText");
       const shakeBtn = document.getElementById("shakeBoxBtn");
       const unboxBtn = document.getElementById("unboxBtn");
-      const defaultImg = state.trayMode === "lip" ? ASSETS.posterLipsticks : (state.trayMode === "cream" ? ASSETS.snowcreamShowcase : ASSETS.soapShowcase);
+      const defaultImg = state.trayMode === "lip" ? ASSETS.posterLipsticks : ASSETS.snowcreamShowcase;
 
       if (state.selectedBoxIdx === null) {
         label.textContent = "請先在左側點選 1 個盲盒";
@@ -622,7 +619,7 @@
       }
 
       const box = state.tray[state.selectedBoxIdx];
-      label.textContent = `已選擇：#${box.index + 1} 號${state.trayMode === 'lip' ? '潤唇膏' : (state.trayMode === 'cream' ? '雪花膏' : '皂中皂')}盲盒`;
+      label.textContent = `已選擇：#${box.index + 1} 號${state.trayMode === 'lip' ? '潤唇膏' : '雪花膏'}盲盒`;
 
       if (box.opened) {
         shakeBtn.disabled = true;
@@ -643,7 +640,7 @@
           <div id="sealedStageBox" class="flex flex-col items-center">
             <div class="w-24 h-28 bobo-navy rounded-xl border-2 border-amber-400 shadow-lg flex flex-col items-center justify-center p-2 text-center">
               <span class="bobo-red text-white text-[9px] font-black px-2 py-0.5 rounded-xs mb-1.5">BOBO MART</span>
-              <span class="text-xs font-black text-amber-300 leading-tight">${state.trayMode === 'lip' ? 'LIP BALM' : (state.trayMode === 'cream' ? 'SNOW<br/>CREAM' : 'FROZEN<br/>SOAP')}</span>
+              <span class="text-xs font-black text-amber-300 leading-tight">${state.trayMode === 'lip' ? 'LIP BALM' : 'SNOW<br/>CREAM'}</span>
               <span class="text-[10px] text-indigo-200 mt-1.5 font-bold">BOX #${box.index + 1}</span>
             </div>
             <p class="text-xs text-neutral-500 mt-2 font-medium">未拆封 · 可先搖盒排除 2 個款式</p>
@@ -667,7 +664,7 @@
       if (shakeBtn && shakeBtn.disabled) return;
 
       if (!box.shaken) {
-        const sourceList = state.trayMode === "lip" ? LIPSTICK_LINEUP : (state.trayMode === "cream" ? SNOW_CREAM_LINEUP : SOAP_LINEUP);
+        const sourceList = state.trayMode === "lip" ? LIPSTICK_LINEUP : SNOW_CREAM_LINEUP;
         const others = sourceList.filter(x => x.id !== box.item.id);
         others.sort(() => Math.random() - 0.5);
         box.eliminated = [others[0].name, others[1].name];
@@ -735,7 +732,7 @@
       document.getElementById("unboxedCount").textContent = state.unboxed.length;
       const shelf = document.getElementById("unboxedShelf");
       if (!state.unboxed.length) {
-        shelf.innerHTML = `<span>尚未抽出任何款式，快選擇潤唇膏、雪花膏或皂中皂盲盒試試手氣！</span>`;
+        shelf.innerHTML = `<span>尚未抽出任何款式，快選擇潤唇膏或雪花膏盲盒試試手氣！</span>`;
         return;
       }
       shelf.innerHTML = state.unboxed.map(item => `
@@ -756,7 +753,8 @@
         return `
           <article class="group bg-white border border-neutral-200 rounded-2xl overflow-hidden hover:shadow-lg transition-all flex flex-col">
             <div class="relative bg-neutral-100 aspect-[4/3] p-5 flex items-center justify-center overflow-hidden">
-              <span class="absolute top-3 left-3 z-10 bobo-red text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-xs">${p.badge}</span>
+              <span class="promo-corner-ribbon">第二件五折</span>
+              <span class="absolute bottom-3 left-3 z-10 bobo-red text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-xs">${p.badge}</span>
               <button type="button" data-wish="${p.id}" aria-label="Toggle wish list" class="wish-btn absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-white shadow flex items-center justify-center ${wished ? 'text-bobo-red' : 'text-neutral-500'}">
                 <i data-lucide="heart" class="w-4 h-4 ${wished ? 'fill-current' : ''}"></i>
               </button>
@@ -769,10 +767,12 @@
               <div class="mt-auto pt-3 border-t border-neutral-100 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span class="text-xs text-neutral-400 block"><del class="price-orig">原價 MOP$${p.origPrice || 30}</del></span>
-                  <span class="text-xl font-black text-bobo-red">現價優惠 MOP$${p.price.toFixed(2)} <span class="text-xs font-semibold text-neutral-400">/ 抽</span></span>
+                  <span class="text-xl font-black text-bobo-red">現價優惠 MOP$${p.price.toFixed(2)} <span class="text-xs font-semibold text-neutral-400">/ ${p.trayMode ? '抽' : '個'}</span></span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <button type="button" data-draw="${p.trayMode}" class="draw-now-btn bobo-red hover:bg-red-700 text-white text-[11px] font-extrabold uppercase tracking-wider px-4 py-2 rounded-full transition-colors">線上搖盒</button>
+                  ${p.trayMode
+                    ? `<button type="button" data-draw="${p.trayMode}" class="draw-now-btn bobo-red hover:bg-red-700 text-white text-[11px] font-extrabold uppercase tracking-wider px-4 py-2 rounded-full transition-colors">線上搖盒</button>`
+                    : `<button type="button" data-pid="${p.id}" class="quick-view-trigger bg-neutral-950 hover:bg-neutral-800 text-white text-[11px] font-extrabold uppercase tracking-wider px-4 py-2 rounded-full transition-colors">查看款式（單賣）</button>`}
                 </div>
               </div>
             </div>
@@ -831,7 +831,7 @@
             <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-700 truncate">${item.tag}</div>
             <div class="text-xs font-black text-neutral-950 mt-0.5">${item.name}</div>
             <div class="text-[11px] text-neutral-500 mt-0.5 flex-1">${item.scent} · ${item.odds}</div>
-            <span class="mt-2 inline-block text-center text-[10px] font-bold bg-neutral-100 text-neutral-600 py-1.5 rounded-full">僅限盲盒隨機抽出</span>
+            <span class="mt-2 inline-block text-center text-[10px] font-bold bg-sky-100 text-sky-900 py-1.5 rounded-full">現場單賣 · 可挑款</span>
           </div>
         </div>
       `).join("");
@@ -869,12 +869,15 @@
           <div class="pt-2 flex flex-wrap items-center gap-3">
             <span class="text-xs font-bold bg-neutral-200/80 text-neutral-800 px-3 py-1.5 rounded-full">盲盒可能抽中：${active.pairedStyle}</span>
             <button type="button" id="ipAddCartBtn" class="bobo-red hover:bg-red-700 text-white text-xs font-extrabold uppercase tracking-wider px-5 py-2.5 rounded-full transition-colors">
-              前往 BOBO NOW 抽盲盒
+              ${prod.trayMode ? '前往 BOBO NOW 抽盲盒' : '查看商品詳情'}
             </button>
           </div>
         </div>
       `;
-      document.getElementById("ipAddCartBtn").addEventListener("click", () => switchTrayMode(prod.trayMode, true));
+      document.getElementById("ipAddCartBtn").addEventListener("click", () => {
+        if (prod.trayMode) switchTrayMode(prod.trayMode, true);
+        else openProductDetail(prod.id);
+      });
     }
 
     function addToCart(productId, qty = 1) {
@@ -969,7 +972,9 @@
               <div class="text-xs font-bold text-neutral-950 truncate">${p.name}</div>
               <div class="text-xs font-black text-neutral-900 mt-0.5"><del class="price-orig text-neutral-400">MOP$${p.origPrice || 30}</del> <span class="text-bobo-red">現價優惠 MOP$${p.price.toFixed(2)}</span></div>
               <div class="flex gap-2 mt-2">
-                <button type="button" data-draw="${p.trayMode}" class="wish-move bg-neutral-950 text-white text-[10px] font-bold uppercase px-3 py-1 rounded-full">線上搖盒</button>
+                ${p.trayMode
+                  ? `<button type="button" data-draw="${p.trayMode}" class="wish-move bg-neutral-950 text-white text-[10px] font-bold uppercase px-3 py-1 rounded-full">線上搖盒</button>`
+                  : `<button type="button" data-pid="${p.id}" class="wish-detail bg-neutral-950 text-white text-[10px] font-bold uppercase px-3 py-1 rounded-full">查看商品</button>`}
                 <button type="button" data-rm="${p.id}" class="wish-rm text-[10px] font-bold text-neutral-500 hover:text-red-600">移除</button>
               </div>
             </div>
@@ -982,6 +987,11 @@
         if (wDrawer) wDrawer.classList.add("hidden");
         switchTrayMode(b.dataset.draw, true);
       }));
+      list.querySelectorAll(".wish-detail").forEach(b => b.addEventListener("click", () => {
+        const wDrawer = document.getElementById("wishlistDrawer");
+        if (wDrawer) wDrawer.classList.add("hidden");
+        openProductDetail(b.dataset.pid);
+      }));
       list.querySelectorAll(".wish-rm").forEach(b => b.addEventListener("click", () => toggleWishlist(b.dataset.rm)));
     }
 
@@ -992,7 +1002,8 @@
       const content = document.getElementById("detailContent");
       content.innerHTML = `
         <div class="grid grid-cols-1 sm:grid-cols-2">
-          <div class="bg-neutral-100 p-6 flex items-center justify-center">
+          <div class="relative overflow-hidden bg-neutral-100 p-6 flex items-center justify-center">
+            <span class="promo-corner-ribbon">第二件五折</span>
             <img src="${p.img}" alt="${p.name}" class="max-h-72 object-contain rounded-lg" />
           </div>
           <div class="p-6 flex flex-col">
@@ -1008,12 +1019,12 @@
             </div>
             <p class="text-xs text-neutral-600 leading-relaxed mb-4">${p.specs}</p>
             <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 text-[11px] text-amber-900 mb-5">
-              全系列無添加防腐劑／抗菌劑，僅供外用請勿吞食；潤唇膏／雪花膏建議 3 個月內用完、皂中皂密封保存建議 6 個月內用完，全系列採盲盒隨機出貨。<br/>
+              全系列無添加防腐劑／抗菌劑，僅供外用請勿吞食；潤唇膏／雪花膏建議 3 個月內用完（盲盒隨機出貨）、皂中皂密封保存建議 6 個月內用完（無盲盒包裝，四樓走廊現場單賣可挑款）。<br/>
               <strong>退換說明：</strong>所有商品一經發貨不經退換，小作坊誠實小本營利，若商品有任意問題或不滿意，敬請原諒。
             </div>
             <div class="mt-auto">
               <button type="button" id="detailDrawBtn" class="w-full bobo-red hover:bg-red-700 text-white text-xs font-extrabold uppercase tracking-wider py-3 rounded-full transition-colors">
-                前往線上搖盒
+                ${p.trayMode ? '前往線上搖盒' : '前往皂中皂圖鑑（現場單賣）'}
               </button>
             </div>
           </div>
@@ -1023,7 +1034,12 @@
       document.getElementById("closeDetailInnerBtn").addEventListener("click", () => modal.classList.add("hidden"));
       document.getElementById("detailDrawBtn").addEventListener("click", () => {
         modal.classList.add("hidden");
-        switchTrayMode(p.trayMode, true);
+        if (p.trayMode) {
+          switchTrayMode(p.trayMode, true);
+        } else {
+          const soapSec = document.getElementById("frozen-soap-series");
+          if (soapSec) soapSec.scrollIntoView({ behavior: "smooth" });
+        }
       });
     }
 
@@ -1442,7 +1458,7 @@
       const PRICES_STORAGE_KEY = "bobo_mart_prices_v1";
 
       function updateTrayPriceLabels() {
-        const pid = state.trayMode === "lip" ? "p-single" : (state.trayMode === "cream" ? "p-cream-single" : "p-soap-single");
+        const pid = state.trayMode === "cream" ? "p-cream-single" : "p-single";
         const prod = PRODUCTS.find(p => p.id === pid);
         if (!prod) return;
         const hEl = document.getElementById("trayHeaderPrice");
@@ -1803,12 +1819,16 @@
         });
       }
 
-      document.getElementById("trayModeLipBtn").addEventListener("click", () => switchTrayMode("lip"));
-      document.getElementById("trayModeCreamBtn").addEventListener("click", () => switchTrayMode("cream"));
-      document.getElementById("trayModeSoapBtn").addEventListener("click", () => switchTrayMode("soap"));
-      document.getElementById("goDrawLipBtn").addEventListener("click", () => switchTrayMode("lip", true));
-      document.getElementById("goDrawCreamBtn").addEventListener("click", () => switchTrayMode("cream", true));
-      document.getElementById("goDrawSoapBtn").addEventListener("click", () => switchTrayMode("soap", true));
+      const trayModeLipBtn = document.getElementById("trayModeLipBtn");
+      const trayModeCreamBtn = document.getElementById("trayModeCreamBtn");
+      const goDrawLipBtn = document.getElementById("goDrawLipBtn");
+      const goDrawCreamBtn = document.getElementById("goDrawCreamBtn");
+      const goDrawSoapBtn = document.getElementById("goDrawSoapBtn");
+      if (trayModeLipBtn) trayModeLipBtn.addEventListener("click", () => switchTrayMode("lip"));
+      if (trayModeCreamBtn) trayModeCreamBtn.addEventListener("click", () => switchTrayMode("cream"));
+      if (goDrawLipBtn) goDrawLipBtn.addEventListener("click", () => switchTrayMode("lip", true));
+      if (goDrawCreamBtn) goDrawCreamBtn.addEventListener("click", () => switchTrayMode("cream", true));
+      if (goDrawSoapBtn) goDrawSoapBtn.addEventListener("click", () => openProductDetail("p-soap-single"));
 
       document.getElementById("shakeBoxBtn").addEventListener("click", handleShakeBox);
       document.getElementById("unboxBtn").addEventListener("click", handleUnbox);
@@ -1855,6 +1875,80 @@
       let adminAuth = null;
       let adminActiveTab = "draws";
       let adminData = { codes: [], userDraws: [], results: [], stats: {} };
+      let adminUtc8OffsetMin = 480;
+      let adminTzChecked = false;
+
+      function isDeviceUtcPlus8() {
+        return new Date().getTimezoneOffset() === -480;
+      }
+
+      async function ensureAdminUtc8Timezone() {
+        if (adminTzChecked) return adminUtc8OffsetMin;
+        adminTzChecked = true;
+        if (isDeviceUtcPlus8()) {
+          adminUtc8OffsetMin = 480;
+          return adminUtc8OffsetMin;
+        }
+        // Device is not UTC+8: query time API to confirm Asia/Macau (UTC+8) offset
+        try {
+          const r1 = await fetch("https://timeapi.io/api/time/current/zone?timeZone=Asia/Macau");
+          if (r1.ok) {
+            const d1 = await r1.json();
+            if (d1 && d1.dateTime) {
+              const apiWallMs = Date.parse(d1.dateTime.replace(/\.\d+$/, "") + "Z");
+              if (!isNaN(apiWallMs)) {
+                adminUtc8OffsetMin = Math.round((apiWallMs - Date.now()) / 60000);
+                renderAdminTable();
+                return adminUtc8OffsetMin;
+              }
+            }
+          }
+        } catch (e) {}
+        try {
+          const r2 = await fetch("https://worldtimeapi.org/api/timezone/Asia/Macau");
+          if (r2.ok) {
+            const d2 = await r2.json();
+            if (typeof d2.raw_offset === "number") {
+              adminUtc8OffsetMin = Math.round((d2.raw_offset + (d2.dst_offset || 0)) / 60);
+              renderAdminTable();
+              return adminUtc8OffsetMin;
+            }
+          }
+        } catch (e) {}
+        adminUtc8OffsetMin = 480;
+        return adminUtc8OffsetMin;
+      }
+
+      function formatAdminTime(raw) {
+        const s = String(raw == null ? "" : raw).trim();
+        if (!s) return "-";
+        // Already formatted as YYYY-MM-DD HH:mm:ss (Macau UTC+8)
+        if (/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}(:\d{2})?$/.test(s)) {
+          return s;
+        }
+        // Google Sheets Date.toString() e.g. "Sun Dec 13 2026 20:30:00 GMT+0800 (...)" or "GMT+0000"
+        const gmtMatch = s.match(/^[A-Za-z]{3}\s+([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})\s+(\d{2}:\d{2}:\d{2})\s+GMT([+-]\d{4})/);
+        if (gmtMatch) {
+          const months = { Jan: "01", Feb: "02", Mar: "03", Apr: "04", May: "05", Jun: "06", Jul: "07", Aug: "08", Sep: "09", Oct: "10", Nov: "11", Dec: "12" };
+          const mm = months[gmtMatch[1]];
+          const dd = gmtMatch[2].padStart(2, "0");
+          const yyyy = gmtMatch[3];
+          const hhmmss = gmtMatch[4];
+          const tz = gmtMatch[5];
+          // If GAS serialized a Macau wall-clock date or UTC+8 date, keep the wall-clock digits as UTC+8 without double +8
+          if (tz === "+0800" || tz === "+0000") {
+            return `${yyyy}-${mm}-${dd} ${hhmmss}`;
+          }
+        }
+        const parsedMs = Date.parse(s);
+        if (!isNaN(parsedMs)) {
+          const offsetMs = (isDeviceUtcPlus8() ? 480 : adminUtc8OffsetMin) * 60000;
+          const d = new Date(parsedMs + offsetMs);
+          const pad = (n) => String(n).padStart(2, "0");
+          return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}`;
+        }
+        return s;
+      }
 
       function renderAdminWinnersBox() {
         const box = document.getElementById("adminWinnersBox");
@@ -1896,7 +1990,7 @@
               <tbody>
                 ${rows.map((r) => `
                   <tr>
-                    <td>${escapeHtml(r.time)}</td>
+                    <td>${escapeHtml(formatAdminTime(r.time))}</td>
                     <td>${escapeHtml(r.accountId)}</td>
                     <td>${escapeHtml(r.nickname)}</td>
                     <td><strong>#${String(r.number).padStart(2, "0")}</strong></td>
@@ -1974,7 +2068,7 @@
               <tbody>
                 ${rows.map((r) => `
                   <tr>
-                    <td>${escapeHtml(r.time)}</td>
+                    <td>${escapeHtml(formatAdminTime(r.time))}</td>
                     <td><strong>${escapeHtml(r.code)}</strong></td>
                     <td>${escapeHtml(r.prize)}</td>
                   </tr>
@@ -2028,6 +2122,7 @@
       }
 
       async function loadAdminData() {
+        ensureAdminUtc8Timezone();
         const noticeEl = document.getElementById("adminSourceNotice");
         if (!adminAuth) return;
         if (window.BoboGasAPI && window.BoboGasAPI.isConfigured() && typeof window.BoboGasAPI.adminFetchData === "function") {

@@ -1329,6 +1329,28 @@ footer a:hover {
   margin-right: 4px;
 }
 
+/* Diagonal Top-Left Corner Ribbon: 第二件五折 */
+.promo-corner-ribbon {
+  position: absolute;
+  top: 18px;
+  left: -34px;
+  width: 128px;
+  padding: 4px 0;
+  text-align: center;
+  transform: rotate(-45deg);
+  background: linear-gradient(135deg, #E60012, #B8000E);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  border-top: 1px solid rgba(254, 240, 138, 0.75);
+  border-bottom: 1px solid rgba(254, 240, 138, 0.75);
+  box-shadow: 0 4px 12px rgba(230, 0, 18, 0.4);
+  z-index: 20;
+  pointer-events: none;
+  user-select: none;
+}
+
 /* Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

@@ -62,7 +62,7 @@
     <div id="mobileMenu" class="hidden lg:hidden border-t border-neutral-100 bg-white px-4 py-3 space-y-2 text-xs font-bold uppercase tracking-wider">
       <a href="#bobo-now" class="mobile-nav-link block py-2 text-bobo-red">BOBO NOW 線上抽盲盒</a>
       <a href="#free-xmas-event" class="mobile-nav-link block py-2 rainbow-text font-black">免費獲取 · 限時聖蛋活動</a>
-      <a href="#new-arrivals" class="mobile-nav-link block py-2 text-neutral-800">BLIND BOXES 三大盲盒商品</a>
+      <a href="#new-arrivals" class="mobile-nav-link block py-2 text-neutral-800">PRODUCTS 三大聖誕限定商品</a>
       <a href="#series-lineup" class="mobile-nav-link block py-2 text-neutral-800">LIP BALM 潤唇膏圖鑑</a>
       <a href="#snow-cream-series" class="mobile-nav-link block py-2 text-neutral-800">SNOW CREAM 雪花膏圖鑑</a>
       <a href="#frozen-soap-series" class="mobile-nav-link block py-2 text-neutral-800">FROZEN SOAP 凍結的嘟嘟鹿皂中皂</a>
@@ -124,7 +124,7 @@
               <span class="bobo-red text-white text-[11px] font-black tracking-widest uppercase px-2.5 py-0.5 rounded-sm">BOBO NOW</span>
               <span class="text-xs text-amber-300 font-bold tracking-wider uppercase">BLIND BOX ONLY · 隨機抽取</span>
             </div>
-            <h2 class="text-2xl sm:text-3xl font-black tracking-tight">線上即時盲盒抽取機 · 潤唇膏 &amp; 雪花膏 &amp; 皂中皂</h2>
+            <h2 class="text-2xl sm:text-3xl font-black tracking-tight">線上即時盲盒抽取機 · 潤唇膏 &amp; 雪花膏</h2>
           </div>
           <div class="flex items-center gap-3 shrink-0">
             <div class="bg-white/10 border border-white/15 rounded-lg px-3.5 py-2 text-xs">
@@ -144,9 +144,6 @@
           </button>
           <button id="trayModeCreamBtn" type="button" class="px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-white/10 text-indigo-100 hover:bg-white/20 transition-all">
             雪花膏盲盒端盒（6 款透明罐 · <del class="price-orig">原價MOP$30</del> 現價優惠 MOP$<span data-price-pid="p-cream-single">20</span>/抽）
-          </button>
-          <button id="trayModeSoapBtn" type="button" class="px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-white/10 text-indigo-100 hover:bg-white/20 transition-all">
-            凍結的嘟嘟鹿皂中皂端盒（6 款造型 · <del class="price-orig">原價MOP$30</del> 現價優惠 MOP$<span data-price-pid="p-soap-single">20</span>/抽）
           </button>
         </div>
 
@@ -196,7 +193,7 @@
                 <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">我的已抽收藏櫃 (<span id="unboxedCount">0</span>)</h3>
               </div>
               <div id="unboxedShelf" class="flex flex-wrap gap-2 text-xs text-indigo-200">
-                <span>尚未抽出任何款式，快選擇潤唇膏、雪花膏或皂中皂盲盒試試手氣！</span>
+                <span>尚未抽出任何款式，快選擇潤唇膏或雪花膏盲盒試試手氣！</span>
               </div>
             </div>
           </div>
@@ -397,14 +394,14 @@
     <section id="new-arrivals" class="py-14 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-widest text-bobo-red">BLIND BOX COLLECTION · 隨機出貨</span>
-          <h2 class="text-2xl sm:text-3xl font-black tracking-tight uppercase mt-0.5">三大聖誕盲盒商品</h2>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-bobo-red">WINTER COLLECTION · 盲盒 &amp; 單賣</span>
+          <h2 class="text-2xl sm:text-3xl font-black tracking-tight uppercase mt-0.5">三大聖誕限定商品</h2>
         </div>
         <div id="categoryTabs" class="flex flex-wrap gap-2">
           <button data-cat="all" type="button" class="cat-tab px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-neutral-950 text-white">ALL (3)</button>
           <button data-cat="blindbox" type="button" class="cat-tab px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-neutral-100 text-neutral-700 hover:bg-neutral-200">潤唇膏盲盒</button>
           <button data-cat="cream" type="button" class="cat-tab px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-neutral-100 text-neutral-700 hover:bg-neutral-200">雪花膏盲盒</button>
-          <button data-cat="soap" type="button" class="cat-tab px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-neutral-100 text-neutral-700 hover:bg-neutral-200">皂中皂盲盒</button>
+          <button data-cat="soap" type="button" class="cat-tab px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-neutral-100 text-neutral-700 hover:bg-neutral-200">嘟嘟鹿皂中皂（單賣）</button>
         </div>
       </div>
 
@@ -478,7 +475,7 @@
             <h2 class="text-2xl sm:text-3xl font-black tracking-tight mt-1">「凍結的嘟嘟鹿」手工皂中皂圖鑑（6 款透明方塊）</h2>
           </div>
           <button id="goDrawSoapBtn" type="button" class="bobo-red hover:bg-red-700 text-white text-xs font-extrabold uppercase tracking-wider px-5 py-3 rounded-full shrink-0 transition-colors">
-            前往 BOBO NOW 抽皂中皂盲盒
+            查看商品詳情（現場單賣）
           </button>
         </div>
 
@@ -490,7 +487,7 @@
                 <div class="text-xs font-black text-neutral-950">極地冰川雪景展架預覽 · 6 款凍結的嘟嘟鹿</div>
                 <div class="text-[11px] text-neutral-500">全 6 款聖誕變裝嘟嘟鹿封存於晶透圓角甘油皂方塊中，燈光折射如冰雕般清透</div>
               </div>
-              <span class="text-xs font-black text-bobo-red shrink-0"><del class="price-orig text-neutral-400">原價MOP$30</del> 現價優惠 MOP$<span data-price-pid="p-soap-single">20</span> / 抽</span>
+              <span class="text-xs font-black text-bobo-red shrink-0"><del class="price-orig text-neutral-400">原價MOP$30</del> 現價優惠 MOP$<span data-price-pid="p-soap-single">20</span> / 個</span>
             </div>
           </div>
           <div class="lg:col-span-5 bg-white rounded-2xl overflow-hidden border border-neutral-200 flex flex-col shadow-xs">
@@ -498,9 +495,9 @@
             <div class="p-4 bg-white flex items-center justify-between gap-3">
               <div>
                 <div class="text-xs font-black text-neutral-950">「凍結的嘟嘟鹿」全 6 款聖誕宣傳海報</div>
-                <div class="text-[11px] text-neutral-500">6 款變裝嘟嘟鹿透明皂中皂全員集結，隨機密封出貨</div>
+                <div class="text-[11px] text-neutral-500">6 款變裝嘟嘟鹿透明皂中皂全員集結，現場單賣可直接挑選款式</div>
               </div>
-              <span class="text-[11px] font-bold bg-sky-100 text-sky-900 px-2.5 py-1 rounded-full shrink-0">盲盒隨機</span>
+              <span class="text-[11px] font-bold bg-sky-100 text-sky-900 px-2.5 py-1 rounded-full shrink-0">現場單賣 · 可挑款</span>
             </div>
           </div>
         </div>
@@ -573,8 +570,8 @@
             </h3>
             <ul class="space-y-3 text-xs sm:text-sm text-neutral-700">
               <li class="pb-3 border-b border-neutral-200">
-                <strong class="text-bobo-red block mb-0.5">盲盒隨機抽取規則（不可指定單買）</strong>
-                本官網目前提供「手工潤唇膏盲盒」、「手工雪花膏盲盒」與「凍結的嘟嘟鹿手工皂中皂盲盒」三大系列，所有商品均採不透明密封隨機出貨，不開放挑選或單買指定款式。
+                <strong class="text-bobo-red block mb-0.5">盲盒隨機與單賣規則說明</strong>
+                「手工潤唇膏盲盒」與「手工雪花膏盲盒」採不透明密封隨機出貨，不開放挑選或單買指定款式；「凍結的嘟嘟鹿手工皂中皂」因無盲盒包裝，改為<strong>現場單賣</strong>，可直接挑選喜愛款式！
               </li>
               <li class="pb-3 border-b border-neutral-200">
                 <strong class="text-neutral-950 block mb-0.5">保存期限與安全警語（2026 Winter Rev.）</strong>
@@ -615,7 +612,7 @@
               <i data-lucide="sparkles" class="w-4 h-4 text-bobo-red"></i> 盲盒抽取與保存說明
             </h3>
             <ul class="space-y-2.5 text-xs sm:text-sm text-neutral-700 leading-relaxed">
-              <li><strong>1. 隨機密封出貨：</strong>全館潤唇膏（含 1/12 純金隱藏款）、雪花膏與凍結的嘟嘟鹿皂中皂皆採不透明防劇透包裝，不開放指定款式單買。</li>
+              <li><strong>1. 隨機密封與單賣說明：</strong>潤唇膏盲盒（含 1/12 純金隱藏款）與雪花膏盲盒皆採不透明防劇透包裝，不開放指定款式單買；「凍結的嘟嘟鹿皂中皂」無盲盒包裝，改為<strong>現場單賣（可挑選款式）</strong>。</li>
               <li><strong>2. 線上搖盒排雷與醒神糖果：</strong>BOBO NOW 抽取機可模擬 12 盒端盒搖盒排除 2 款並試手氣，實際商品請至<strong>四樓走廊</strong>攤位現場購買抽取。每個盲盒內有一粒醒神味道糖，讓你可以在聖誕繼續加班工作！</li>
               <li><strong>3. 保存期限與安全須知：</strong>全系列無添加防腐劑／抗菌劑，僅供外用請勿吞食，首次使用請先於耳後或手腕內側局部測試。潤唇膏與雪花膏建議於製作日起 3 個月內用完（置於陰涼避光處、雪花膏取用時請保持雙手潔淨乾燥）；皂中皂密封防出汗建議 6 個月內使用完畢。</li>
               <li><strong>4. 售後說明：</strong>所有商品一經發貨不經退換，小作坊誠實小本營利，若商品有任意問題或不滿意，敬請原諒。</li>
@@ -638,7 +635,7 @@
         <div class="md:col-span-2 text-xs space-y-2.5">
           <div class="text-white font-extrabold uppercase tracking-wider mb-3">SHOP</div>
           <a href="#bobo-now" class="block hover:text-white">BOBO NOW 線上抽盒</a>
-          <a href="#new-arrivals" class="block hover:text-white">三大盲盒商品</a>
+          <a href="#new-arrivals" class="block hover:text-white">三大聖誕商品</a>
           <a href="#series-lineup" class="block hover:text-white">5+1 潤唇膏圖鑑</a>
           <a href="#snow-cream-series" class="block hover:text-white">6 款雪花膏圖鑑</a>
           <a href="#frozen-soap-series" class="block hover:text-white">凍結的嘟嘟鹿皂中皂</a>
