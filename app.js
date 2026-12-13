@@ -1113,7 +1113,7 @@
       currentUser: null, // accountId string
       users: {}, // { [accountId]: { name, numbers: [], bonusUnlocked: false } }
       claimed: {}, // { [num]: accountId }
-      validCodes: ["BOBO2026", "WORKMAS", "DUDUDEER"],
+      validCodes: [],
       usedCodes: [],
       fridayWinners: null // { lip, cream, soap }
     };
@@ -1128,8 +1128,14 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           eventState = Object.assign(JSON.parse(JSON.stringify(DEFAULT_EVENT_STATE)), parsed);
-          if (!Array.isArray(eventState.validCodes)) eventState.validCodes = ["BOBO2026", "WORKMAS", "DUDUDEER"];
+          const testCodes = new Set(["BOBO2026", "WORKMAS", "DUDUDEER"]);
+          eventState.validCodes = Array.isArray(eventState.validCodes)
+            ? eventState.validCodes.filter((c) => !testCodes.has(c))
+            : [];
           if (!Array.isArray(eventState.usedCodes)) eventState.usedCodes = [];
+          if (window.BoboGasAPI && window.BoboGasAPI.isConfigured()) {
+            eventState.fridayWinners = null;
+          }
         }
       } catch (e) {}
     }
@@ -1178,9 +1184,9 @@
           user.bonusUnlocked = true;
           saveEventState();
           renderFreeEvent();
-          return `<strong>限時聖蛋活動已自動加碼！</strong> 帳號 <strong>${eventState.currentUser}</strong> 已解鎖 <strong>+1 次</strong>免費抽號資格，快去「免費聖蛋活動」再抽一次！`;
+          return `<strong>限時聖蛋活動已自動加碼！</strong> 帳號 <strong>${escapeHtml(eventState.currentUser)}</strong> 已解鎖 <strong>+1 次</strong>免費抽號資格，快去「免費聖蛋活動」再抽一次！`;
         }
-        return `帳號 <strong>${eventState.currentUser}</strong> 已擁有已購加碼抽號資格（每帳號限加碼 1 次）。`;
+        return `帳號 <strong>${escapeHtml(eventState.currentUser)}</strong> 已擁有已購加碼抽號資格（每帳號限加碼 1 次）。`;
       }
       const code = generateOneTimeBoothCode();
       return `<strong>已購加碼專屬核銷碼：</strong><span class="font-black tracking-widest text-emerald-700">${code}</span><br/>登入「免費獲取・限時聖蛋活動」後輸入此碼，即可多抽 1 次 1–100 幸運號！`;
@@ -1438,7 +1444,35 @@
       spinPhase();
     }
 
-    function handleFridayDraw() {
+    async function handleFridayDraw(authCreds) {
+      if (window.BoboGasAPI && window.BoboGasAPI.isConfigured()) {
+        if (!authCreds || typeof window.BoboGasAPI.adminFridayDraw !== "function") {
+          showToast("僅限管理員於後台執行開獎！");
+          return false;
+        }
+        try {
+          const res = await window.BoboGasAPI.adminFridayDraw(authCreds.user, authCreds.pass);
+          if (!res || !res.ok || !res.fridayWinners) {
+            const hint = res && res.reason === "UNKNOWN_ACTION"
+              ? "GAS 尚未更新版本，請於 Apps Script 建立新版本部署！"
+              : ((res && res.message) || "開獎寫入試算表失敗，請稍後重試");
+            showToast(hint);
+            return false;
+          }
+          eventState.fridayWinners = res.fridayWinners;
+          saveEventState();
+          renderFreeEvent();
+          if (window.confetti) {
+            window.confetti({ particleCount: 120, spread: 90, origin: { y: 0.6 } });
+          }
+          const w = res.fridayWinners;
+          showToast(`星期五開獎公佈！潤唇膏 #${w.lip} · 雪花膏 #${w.cream} · 皂中皂 #${w.soap}`);
+          return true;
+        } catch (err) {
+          showToast("連線 GAS 開獎失敗，請稍後重試");
+          return false;
+        }
+      }
       const pool = [];
       for (let i = 1; i <= 100; i++) pool.push(i);
       for (let i = pool.length - 1; i > 0; i--) {
@@ -1452,6 +1486,7 @@
         window.confetti({ particleCount: 120, spread: 90, origin: { y: 0.6 } });
       }
       showToast(`星期五開獎公佈！潤唇膏 #${pool[0]} · 雪花膏 #${pool[1]} · 皂中皂 #${pool[2]}`);
+      return true;
     }
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -1541,7 +1576,14 @@
           .then((res) => {
             if (!res || !res.ok) return;
             if (res.prices) applyPrices(res.prices, true);
-            if (!res.claimed) return;
+            if (Object.prototype.hasOwnProperty.call(res, "fridayWinners")) {
+              eventState.fridayWinners = res.fridayWinners || null;
+            }
+            if (!res.claimed) {
+              saveEventState();
+              renderFreeEvent();
+              return;
+            }
             eventState.claimed = Object.assign({}, res.claimed);
             if (res.myUser && eventState.currentUser) {
               const localUser = eventState.users[eventState.currentUser] || {};
@@ -1606,7 +1648,7 @@
 
       function isValidHumanName(s) {
         if (!s || s.length < 2 || s.length > 16) return false;
-        if (/^\d+$/.test(s)) return false;
+        if (/\d/.test(s)) return false;
         if (/^(.)\1+$/.test(s)) return false;
         if (!/[A-Za-z\u4e00-\u9fff]/.test(s)) return false;
         return true;
@@ -1625,7 +1667,7 @@
           return;
         }
         if (!isValidHumanName(nameVal)) {
-          showToast("請輸入真實有效的姓名（至少 2 字，不可為純數字或重複字元）！");
+          showToast("請輸入真實有效的姓名（至少 2 字，不可含數字或重複字元）！");
           return;
         }
         const rawId = loginRole === "teacher" ? `老師-${nameVal}` : `${classVal}-${nameVal}`;
@@ -1659,7 +1701,7 @@
             showToast("僅限管理員於後台執行開獎！");
             return;
           }
-          handleFridayDraw();
+          handleFridayDraw(adminAuth);
         });
       }
 
@@ -2136,6 +2178,11 @@
                 stats: res.stats || {}
               };
               if (res.prices) applyPrices(res.prices, true);
+              if (Object.prototype.hasOwnProperty.call(res, "fridayWinners")) {
+                eventState.fridayWinners = res.fridayWinners || null;
+                saveEventState();
+                renderFreeEvent();
+              }
               if (noticeEl) noticeEl.classList.add("hidden");
               renderAdminStats();
               renderAdminTable();
@@ -2222,6 +2269,11 @@
             stats: res.stats || {}
           };
           if (res.prices) applyPrices(res.prices, true);
+          if (Object.prototype.hasOwnProperty.call(res, "fridayWinners")) {
+            eventState.fridayWinners = res.fridayWinners || null;
+            saveEventState();
+            renderFreeEvent();
+          }
           const noticeEl = document.getElementById("adminSourceNotice");
           if (noticeEl) noticeEl.classList.add("hidden");
 
@@ -2265,10 +2317,23 @@
         });
       });
 
-      document.getElementById("adminFridayDrawBtn").addEventListener("click", () => {
+      document.getElementById("adminFridayDrawBtn").addEventListener("click", async () => {
         if (!adminAuth) return;
-        handleFridayDraw();
-        renderAdminWinnersBox();
+        const btn = document.getElementById("adminFridayDrawBtn");
+        const origTxt = btn ? btn.textContent : "";
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "開獎寫入中...";
+        }
+        try {
+          await handleFridayDraw(adminAuth);
+          renderAdminWinnersBox();
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = origTxt;
+          }
+        }
       });
 
       let pendingResetType = null;

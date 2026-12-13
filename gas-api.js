@@ -74,7 +74,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
 
   async function getGasState(accountId) {
     const sep = API_URL.indexOf("?") === -1 ? "?" : "&";
-    let url = API_URL + sep + "action=state";
+    let url = API_URL + sep + "action=state&deviceId=" + encodeURIComponent(getDeviceId());
     if (accountId) {
       url += "&accountId=" + encodeURIComponent(String(accountId).trim());
     }
@@ -102,13 +102,6 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
         deviceId: getDeviceId()
       });
     },
-    submitResult: function (code, prize) {
-      return postGas({
-        action: "submit",
-        code: String(code || "").trim().toUpperCase(),
-        prize: String(prize || "")
-      });
-    },
     drawNumber: function (opts) {
       const o = opts || {};
       return postGas({
@@ -123,7 +116,16 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
       return postGas({
         action: "admin_data",
         adminUser: String(adminUser || ""),
-        adminPass: String(adminPass || "")
+        adminPass: String(adminPass || ""),
+        deviceId: getDeviceId()
+      });
+    },
+    adminFridayDraw: function (adminUser, adminPass) {
+      return postGas({
+        action: "admin_friday_draw",
+        adminUser: String(adminUser || ""),
+        adminPass: String(adminPass || ""),
+        deviceId: getDeviceId()
       });
     },
     adminDeleteDraw: function (adminUser, adminPass, number) {
@@ -131,28 +133,32 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
         action: "admin_delete_draw",
         adminUser: String(adminUser || ""),
         adminPass: String(adminPass || ""),
-        number: Number(number)
+        number: Number(number),
+        deviceId: getDeviceId()
       });
     },
     adminResetDraws: function (adminUser, adminPass) {
       return postGas({
         action: "admin_reset_draws",
         adminUser: String(adminUser || ""),
-        adminPass: String(adminPass || "")
+        adminPass: String(adminPass || ""),
+        deviceId: getDeviceId()
       });
     },
     adminResetCodes: function (adminUser, adminPass) {
       return postGas({
         action: "admin_reset_codes",
         adminUser: String(adminUser || ""),
-        adminPass: String(adminPass || "")
+        adminPass: String(adminPass || ""),
+        deviceId: getDeviceId()
       });
     },
     adminResetAll: function (adminUser, adminPass) {
       return postGas({
         action: "admin_reset_all",
         adminUser: String(adminUser || ""),
-        adminPass: String(adminPass || "")
+        adminPass: String(adminPass || ""),
+        deviceId: getDeviceId()
       });
     },
     adminUpdatePrices: function (adminUser, adminPass, prices) {
@@ -160,7 +166,8 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwHI5OPdESj4ZoGNPPEvWkq
         action: "admin_update_prices",
         adminUser: String(adminUser || ""),
         adminPass: String(adminPass || ""),
-        prices: prices || {}
+        prices: prices || {},
+        deviceId: getDeviceId()
       });
     }
   };
