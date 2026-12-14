@@ -1704,7 +1704,7 @@
             accInput.required = false;
             accInput.disabled = true;
             accInput.value = "";
-            nickInput.placeholder = "輸入老師姓名（例：李老師）";
+            nickInput.placeholder = "輸入老師全名（例：李大文）";
           } else {
             accInput.required = true;
             accInput.disabled = false;
@@ -1733,7 +1733,7 @@
           return;
         }
         if (loginRole === "teacher" && !nameVal) {
-          showToast("請輸入老師姓名！");
+          showToast("請輸入老師全名！");
           return;
         }
         if (!isValidHumanName(nameVal)) {
